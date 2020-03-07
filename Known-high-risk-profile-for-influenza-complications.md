@@ -16,7 +16,7 @@
 
 ### Other people at high risk from the flu:
 - Adults 65 years and older
-- Children younger than 2 years old1
+- Children younger than 2 years old
 - Pregnant women and women up to 2 weeks after the end of pregnancy
 - American Indians and Alaska Natives
 - People who live in nursing homes and other long-term care facilities
