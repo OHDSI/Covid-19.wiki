@@ -1,4 +1,6 @@
-# Introduction 
+# Comprehensive evidence network against the COVID 19
+
+## Introduction 
 *Patrick Ryan*
 
 In light of the current uncertainty around COVID-19, the OHDSI steering committee decided to cancel the in-person OHDSI EU Symposium, which was scheduled to take place 27-29Marc2020 in Oxford, UK. In lieu of this large meeting event, the OHDSI steering committe has decided to coordinate a virtual OHDSI study-a-thon to take place over the same period that will be focused on generating real-world evidence that can inform the current COVID-19 pandemic response
