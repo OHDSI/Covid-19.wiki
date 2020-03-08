@@ -1,6 +1,6 @@
 # The list of vocabulary for phenotypes
 
-## Infection
+## Diagnosis
 
 ### Influenza
 
@@ -14,7 +14,33 @@
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
-## Intensive medical care
+### Acute respiratory distress syndrome (ARDS)
+
+|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
+|---|---|---|---|---|---|
+|   |   |   |   |   |   |
+
+### Presumptive case (diagnosis), confirmed case (diagnosis)
+
+|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
+|---|---|---|---|---|---|
+|   |   |   |   |   |   |
+
+## Test
+
+### Covid-19 testing
+
+|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
+|---|---|---|---|---|---|
+|   |   |   |   |   |   |
+
+## Treatment
+
+### Intensive medical care
+
+|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
+|---|---|---|---|---|---|
+|   |   |   |   |   |   |
 
 ### Oxygen therapy
 
@@ -40,7 +66,7 @@
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
-### ECMO
+### Extracorporeal membrane oxygenation (ECMO)
 
 |Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
 |---|---|---|---|---|---|
@@ -133,6 +159,82 @@
 |   |   |   |   |   |   |
 
 ### Pregnancy
+
+|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
+|---|---|---|---|---|---|
+|   |   |   |   |   |   |
+
+## Symptoms
+
+### Fever >38°C (100.4F)
+
+|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
+|---|---|---|---|---|---|
+|   |   |   |   |   |   |
+
+### Subjective fever (felt feverish)
+
+|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
+|---|---|---|---|---|---|
+|   |   |   |   |   |   |
+
+### Muscle aches (myalgia)
+
+|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
+|---|---|---|---|---|---|
+|   |   |   |   |   |   |
+
+### Runny nose (rhinorrhea)
+
+|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
+|---|---|---|---|---|---|
+|   |   |   |   |   |   |
+
+### Cough (new onset or worsening of chronic cough)
+
+|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
+|---|---|---|---|---|---|
+|   |   |   |   |   |   |
+
+### Shortness of breath (dyspnea)
+
+|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
+|---|---|---|---|---|---|
+|   |   |   |   |   |   |
+
+### Nausea or vomiting
+
+|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
+|---|---|---|---|---|---|
+|   |   |   |   |   |   |
+
+### Headache
+
+|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
+|---|---|---|---|---|---|
+|   |   |   |   |   |   |
+
+### Abdominal pain
+
+|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
+|---|---|---|---|---|---|
+|   |   |   |   |   |   |
+
+### Diarrhea (≥3 loose/looser than normal stools/24hr period)
+
+|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
+|---|---|---|---|---|---|
+|   |   |   |   |   |   |
+
+## Other questionnaires
+
+### Exposure history (Exposure to animal, acute respiratory distress patient, covid-19 patient, hospitalized covid-19 patient)
+
+|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
+|---|---|---|---|---|---|
+|   |   |   |   |   |   |
+
+### Travel history (Travel to Wuhan, Hubei, China)
 
 |Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
 |---|---|---|---|---|---|
