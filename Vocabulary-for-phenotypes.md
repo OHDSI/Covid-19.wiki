@@ -52,25 +52,35 @@
 
 |Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
 |---|---|---|---|---|---|
-|   |   |   |   |   |   |
+|Procedure|   |   |   |EDI|AJ100~AJ390|
 
 ### Intubation
 
 |Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
 |---|---|---|---|---|---|
-|   |   |   |   |   |   |
+|Procedure|   |   |   |EDI|M5859;M0859|
 
 ### Ventilator care
 
 |Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
 |---|---|---|---|---|---|
-|   |   |   |   |   |   |
+|Procedure|   |   |   |EDI|M5858|
 
 ### Extracorporeal membrane oxygenation (ECMO)
 
 |Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
 |---|---|---|---|---|---|
-|   |   |   |   |   |   |
+|Procedure|NA|   |   |EDI|O1903;O1905;O1890|
+
+### Continuous hemodialysis
+
+|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
+|---|---|---|---|---|---|
+|Procedure|NA|   |   |EDI|O7031;O7032|
+|Procedure|NA|   |   |EDI|O7031;O7032|
+|Procedure|NA|   |   |EDI|O7031;O7032|
+|Procedure|NA|   |   |EDI|O7031;O7032|
+
 
 ## Comorbidity
 
