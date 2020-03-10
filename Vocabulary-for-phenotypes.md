@@ -77,9 +77,9 @@
 |Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
 |---|---|---|---|---|---|
 |Procedure|NA|   |   |EDI|O7031;O7032|
-|Procedure|NA|   |   |EDI|O7031;O7032|
-|Procedure|NA|   |   |EDI|O7031;O7032|
-|Procedure|NA|   |   |EDI|O7031;O7032|
+|Procedure|NA|   |   |EDI|O7033;O7034|
+|Procedure|NA|   |   |EDI|O7051;O7052|
+|Procedure|NA|   |   |EDI|O7053;O7054|
 
 
 ## Comorbidity
