@@ -20,4 +20,5 @@ Some of these questions can be immediately addressed with historical data from a
 - [Google Doc lists](https://github.com/OHDSI/Covid-19/wiki/Google-Doc-Links)
 - [Known high risk profile for influenza complications](https://github.com/OHDSI/Covid-19/wiki/Known-high-risk-profile-for-influenza-complications)
 - [The 7th COVID-19 Response Guideline of Korea](https://github.com/OHDSI/Covid-19/wiki/The-7th-COVID-19-Response-Guideline-of-Korea)
+- [US CDC-definition of high risk for serious illness from COVID-19 ](https://github.com/OHDSI/Covid-19/wiki/US-CDC-definition-of-high-risk-for-serious-illness-from-COVID-19)
 - [Vocabulary for phenotypes](https://github.com/OHDSI/Covid-19/wiki/Vocabulary-for-phenotypes)
