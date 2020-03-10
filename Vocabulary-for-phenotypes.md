@@ -36,17 +36,11 @@
 
 ## Treatment
 
-### Intensive medical care
-
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
-|---|---|---|---|---|---|
-|   |   |   |   |   |   |
-
 ### Oxygen therapy
 
 |Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
 |---|---|---|---|---|---|
-|   |   |   |   |   |   |
+|Procedure |   |   |   |EDI|M0040|
 
 ### ICU care
 
