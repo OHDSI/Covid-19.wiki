@@ -3,7 +3,7 @@
 ## Diagnosis
 
 ### [Influenza](https://github.com/OHDSI/Covid-19/blob/vocabularies_for_phenotypes/Vocabulary/sql/phenotypes/Influenza.sql):
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID
+|domain_id|concept_id|concept_name|voc_id
 |---|---|---|---|
 Condition|4266367|Influenza|SNOMED
 <details><summary><strong>Click to expand Mappings</strong></summary>
@@ -71,7 +71,7 @@ Condition|46273463|Upper respiratory tract infection due to Influenza|SNOMED|ICD
 ***
 
 ### [Influenza (complicated)](https://github.com/OHDSI/Covid-19/blob/vocabularies_for_phenotypes/Vocabulary/sql/phenotypes/Influenza%20(complicated).sql):
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID
+|domain_id|concept_id|concept_name|voc_id
 |---|---|---|---|
 Condition|4146943|Encephalitis due to influenza|SNOMED
 Condition|46274061|Encephalopathy due to Influenza A virus|SNOMED
@@ -85,7 +85,7 @@ Condition|46269706|Otitis media due to influenza|SNOMED
 <details><summary><strong>Click to expand Mappings</strong></summary>
 <p>
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 Condition|4108226|Acute myocarditis - influenzal|SNOMED|Read|G520300
 Condition|4146943|Encephalitis due to influenza|SNOMED|Read|F030800
@@ -104,25 +104,25 @@ Condition|4299935|Myocarditis due to influenza virus|SNOMED|CIEL|133560
 
 ### Pneumonia
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### COVID-19
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Acute respiratory distress syndrome (ARDS)
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Presumptive case (diagnosis), confirmed case (diagnosis)
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
@@ -130,7 +130,7 @@ Condition|4299935|Myocarditis due to influenza virus|SNOMED|CIEL|133560
 
 ### Covid-19 testing
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
@@ -138,43 +138,43 @@ Condition|4299935|Myocarditis due to influenza virus|SNOMED|CIEL|133560
 
 ### Oxygen therapy
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |Drug |   |   |   |EDI|M0040|
 
 ### ICU care
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |Procedure|   |   |   |EDI|AJ100~AJ390|
 
 ### Intubation
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |Procedure|   |   |   |EDI|M5859;M0859|
 
 ### Non-invasive ventilation
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Ventilator care
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |Procedure|   |   |   |EDI|M5858|
 
 ### Extracorporeal membrane oxygenation (ECMO)
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |Procedure|NA|   |   |EDI|O1903;O1905;O1890|
 
 ### Continuous Renal Replacement therapy
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |Procedure|NA|   |   |EDI|O7031;O7032|
 |Procedure|NA|   |   |EDI|O7033;O7034|
@@ -183,7 +183,7 @@ Condition|4299935|Myocarditis due to influenza virus|SNOMED|CIEL|133560
 
 ### Peritoneal dialysis
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
@@ -191,121 +191,121 @@ Condition|4299935|Myocarditis due to influenza virus|SNOMED|CIEL|133560
 
 ### Cardiovascular disease
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Chronic cardiac disease, including congenital heart disease
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Cerebrovascular disease
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Asthma
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Chronic pulmonary disease (excl. Asthma)
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Chronic kidney disease
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Chronic hematologic disease
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### HIV/AIDS
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Immunosuppresion
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Malignancy
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Diabetes without complications
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Diabetes with complications
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Other metabolic disorders
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Obesity
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Liver disease
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Chronic neurological disorder
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Pregnancy
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Rheumatologic disorder
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Dementia
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Malnutrition
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
@@ -313,61 +313,61 @@ Condition|4299935|Myocarditis due to influenza virus|SNOMED|CIEL|133560
 
 ### Fever >38°C (100.4F)
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Subjective fever (felt feverish)
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Muscle aches (myalgia)
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Runny nose (rhinorrhea)
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Cough (new onset or worsening of chronic cough)
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Shortness of breath (dyspnea)
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Nausea or vomiting
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Headache
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Abdominal pain
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Diarrhea (≥3 loose/looser than normal stools/24hr period)
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
@@ -375,18 +375,18 @@ Condition|4299935|Myocarditis due to influenza virus|SNOMED|CIEL|133560
 
 ### Exposure history (Exposure to animal, acute respiratory distress patient, covid-19 patient, hospitalized covid-19 patient)
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Travel history (Travel to Wuhan, Hubei, China and other endemic regions)
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
 
 ### Smoking
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
