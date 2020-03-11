@@ -9,7 +9,7 @@ Condition|4266367|Influenza|SNOMED
 <details><summary><strong>Click to expand Mappings</strong></summary>
 <p>
 
-|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code
+|domain|concept_id|concept_name|vocabulary|source_vocabulary|source_code
 |---|---|---|---|---|---|
 Condition|4266367|Influenza|SNOMED|CIEL|116958; 141826
 Condition|4266367|Influenza|SNOMED|ICD10|J09; J11; J11.1
