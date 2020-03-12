@@ -1,4 +1,4 @@
-### [Pneumonia](https://github.com/OHDSI/Covid-19/blob/vocabularies_for_phenotypes/Vocabulary/sql/phenotypes/pneumonia.sql):
+### [Pneumonia](https://github.com/OHDSI/Covid-19/blob/vocabularies_for_phenotypes/Vocabulary/sql/phenotypes/Pneumonia.sql):
 
 |domain_id|concept_id|concept_name|voc_id
 |---|---|---|---|
