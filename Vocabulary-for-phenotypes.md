@@ -1,7 +1,22 @@
 # The list of vocabulary for phenotypes
 
-## Diagnosis
+# Contents
 
+### Diagnosis
+
+#### [Influenza + Influenza (complicated)](https://github.com/OHDSI/Covid-19/wiki/Influenza---Influenza-(complicated))
+#### [Acute respiratory distress syndrome (ARDS)](https://github.com/OHDSI/Covid-19/wiki/Acute-respiratory-distress-syndrome-(ARDS))
+#### [Pneumonia](https://github.com/OHDSI/Covid-19/wiki/Pneumonia)
+
+### Treatment
+
+#### [Intubation](https://github.com/OHDSI/Covid-19/wiki/Intubation)
+
+
+***
+***
+***
+# to be moved to specific pages:
 
 ### COVID-19
 
@@ -13,7 +28,7 @@
 ### Covid-19 testing
 
 
-## Treatment
+
 
 ### Oxygen therapy
 
