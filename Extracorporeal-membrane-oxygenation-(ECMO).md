@@ -1,4 +1,4 @@
-## [Extracorporeal membrane oxygenation (ECMO)](https://github.com/OHDSI/Covid-19/blob/vocabularies_for_phenotypes/Vocabulary/sql/phenotypes/Extracorporeal20%membrane20%oxygenation20%(ECMO).sql):
+## [Extracorporeal membrane oxygenation (ECMO)](https://github.com/OHDSI/Covid-19/blob/vocabularies_for_phenotypes/Vocabulary/sql/phenotypes/Extracorporeal%20membrane%20oxygenation%20(ECMO).sql):
 
 ## Included to concept set:
 |domain_id|concept_id|concept_name|concept_code|voc_id
