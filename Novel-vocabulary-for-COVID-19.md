@@ -2,6 +2,9 @@
 
 ## KCD7 (Korean version of ICD)
 
+### Suspected COVID-19
+->Currently mapped to [36712851](http://athena.ohdsi.org/search-terms/terms/36712851), Suspected SARS
+
 ### Diagnosis of COVID-19: Confirmed positive case by RT-PCR
 
 |source_voc_id|source_code|Eng|synonym|valid_start|valid_end
@@ -11,6 +14,8 @@
 |KCD7|U18|Provisional assignment of new diseases or emergency use|신종질환의 국내 임시적 지정이나 응급사용|2020-01-28|2020-02-03|
 |KCD7|U181|Novel coronavirus infection|신종 코로나바이러스 감염|2020-01-28|2020-02-03|
 |KCD7|U071|Coronavirus disease 2019[COVID-19]|코로나바이러스질환2019[코로나-19]|2020-02-03|2999-12-31|
+
+->Currently mapped to [320651](http://athena.ohdsi.org/search-terms/terms/320651), Severe acute respiratory syndrome
 
 ### Diagnosis of COVID-19: Confirmed negative case by RT-PCR
 
