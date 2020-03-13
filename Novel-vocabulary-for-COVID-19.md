@@ -6,9 +6,9 @@
 
 |source_voc_id|source_code|Eng|synonym|valid_start|valid_end
 |---|---|---|---|---|---|
-|KCD7|B342|   |상세불명 부위의 코로나바이러스 감염|2020-01-04|2020-01-28|
-|KCD7|B972|   |다른 장에서 분류된 질환의 원인으로서 코로나 바이러스|2020-01-04|2020-01-28|
-|KCD7|U18|   |신종질환의 국내 임시적 지정이나 응급사용|2020-01-28|2020-02-03|
+|KCD7|B342|Coronavirus infection, unspecified site|상세불명 부위의 코로나바이러스 감염|2020-01-04|2020-01-28|
+|KCD7|B972|Coronavirus as the cause of diseases classified to other chapters|다른 장에서 분류된 질환의 원인으로서 코로나 바이러스|2020-01-04|2020-01-28|
+|KCD7|U18|Provisional assignment of new diseases or emergency use|신종질환의 국내 임시적 지정이나 응급사용|2020-01-28|2020-02-03|
 |KCD7|U181|Novel coronavirus infection|신종 코로나바이러스 감염|2020-01-28|2020-02-03|
 |KCD7|U071|Coronavirus disease 2019[COVID-19]|코로나바이러스질환2019[코로나-19]|2020-02-03|2999-12-31|
 
@@ -16,13 +16,13 @@
 
 |source_voc_id|source_code|Eng|synonym|valid_start|valid_end
 |---|---|---|---|---|---|
-|KCD7|Z038|   |기타 의심되는 질환 및 병태의 관찰|2020-01-28|2020-02-03|
+|KCD7|Z038|Observation for other suspected diseases and conditions|기타 의심되는 질환 및 병태의 관찰|2020-01-28|2020-02-03|
 
 ### Exposure history to COVID-19
 
 |source_voc_id|source_code|Eng|synonym|valid_start|valid_end
 |---|---|---|---|---|---|
-|KCD7|Z208|   |기타 감염 질환에 접촉 및 노출|2020-01-04||
+|KCD7|Z208|Contact with and exposure to other communicable diseases|기타 감염 질환에 접촉 및 노출|2020-01-04||
 
 ### Isolation due to COVID-19
 
@@ -36,3 +36,27 @@
 |---|---|---|---|---|---|
 |KCD7|Z209|Special test for COVID-19|기타 바이러스질환에 대한 특수 선별검사|2020-01-04|2020-02-03|
 |KCD7|Z115|Special test for COVID-19|기타 바이러스질환에 대한 특수 선별검사|2020-02-03||
+
+### Change notice of COVID-19 associated KCD7 codes
+#### Application : 2020-01-04 ~ 01-28
+
+|code|Kor|Eng|note|
+|---|---|---|---|
+|B34.2|상세불명 부위의 코로나바이러스 감염|    |검사를 통해 신종 코로나 바이러스 감염으로 확진된 경우 함께 기재|
+|B97.2|다른 장에서 분류된 질환의 원인으로서 코로나 바이러스|    |검사를 통해 신종 코로나 바이러스 감염으로 확진된 경우 함께 기재|
+|Z20.8|기타 감염 질환에 접촉 및 노출|    |신종 코로나바이러스 감염 환경에 노출된 경우|
+|Z29.0|격리|    |신종 코로나바이러스 감염 환경으로부터 개인을 보호하거나 감염성 질환을 접촉 한 사람을 격리시키기 위한 경우|
+|Z20.9|기타 바이러스질환에 대한 특수 선별검사|    |신종 코로나바이러스 감염 여부에 대한 선별 검사를 시행하는 경우||
+
+### Change notice of COVID-19 associated KCD7 codes
+
+|code|Kor|Eng|note|
+|---|---|---|---|
+|B34.2|상세불명 부위의 코로나바이러스 감염|    |검사를 통해 신종 코로나 바이러스 감염으로 확진된 경우 함께 기재|
+|B97.2|다른 장에서 분류된 질환의 원인으로서 코로나 바이러스|    |검사를 통해 신종 코로나 바이러스 감염으로 확진된 경우 함께 기재|
+|Z20.8|기타 감염 질환에 접촉 및 노출|    |신종 코로나바이러스 감염 환경에 노출된 경우|
+|Z29.0|격리|    |신종 코로나바이러스 감염 환경으로부터 개인을 보호하거나 감염성 질환을 접촉 한 사람을 격리시키기 위한 경우|
+|Z20.9|기타 바이러스질환에 대한 특수 선별검사|    |신종 코로나바이러스 감염 여부에 대한 선별 검사를 시행하는 경우||
+
+
+
