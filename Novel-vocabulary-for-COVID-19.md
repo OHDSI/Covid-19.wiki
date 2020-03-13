@@ -61,7 +61,7 @@
 |Z29.0|격리|    |신종 코로나바이러스 감염 환경으로부터 개인을 보호하거나 감염성질환에 접촉한 사람을 격리시키기 위한 경우||
 
 ### Change notice of COVID-19 associated KCD7 codes
-#### Application : 2020-02-03
+#### Application : 2020-02-03 ~
 
 |code|Kor|Eng|note|
 |---|---|---|---|
