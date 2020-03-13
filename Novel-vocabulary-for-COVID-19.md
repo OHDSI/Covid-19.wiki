@@ -34,4 +34,5 @@
 
 |source_voc_id|source_code|Eng|synonym|valid_start|valid_end
 |---|---|---|---|---|---|
-|KCD7|Z209|Special test for COVID-19|기타 바이러스질환에 대한 특수 선별검사|2020-01-04||
+|KCD7|Z209|Special test for COVID-19|기타 바이러스질환에 대한 특수 선별검사|2020-01-04|2020-02-03|
+|KCD7|Z115|Special test for COVID-19|기타 바이러스질환에 대한 특수 선별검사|2020-02-03||
