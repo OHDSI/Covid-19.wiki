@@ -29,7 +29,11 @@
 
 ### Covid-19 testing
 
+### Intubation
 
+|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
+|---|---|---|---|---|---|
+|Procedure|   |   |   |EDI|M5859;M0859|
 
 
 ### Oxygen therapy
