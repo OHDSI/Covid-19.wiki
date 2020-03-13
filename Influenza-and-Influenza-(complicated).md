@@ -240,7 +240,7 @@ Influenza like illness|H27z.12|Read|4319159|Influenza-like illness|95891005|Clin
 
 
 
-### [Influenza (complicated)](https://github.com/OHDSI/Covid-19/blob/vocabularies_for_phenotypes/Vocabulary/sql/phenotypes/Influenza%20(complicated).sql):
+## [Influenza (complicated)](https://github.com/OHDSI/Covid-19/blob/vocabularies_for_phenotypes/Vocabulary/sql/phenotypes/Influenza%20(complicated).sql):
 
 
 ## Included to concept set:
