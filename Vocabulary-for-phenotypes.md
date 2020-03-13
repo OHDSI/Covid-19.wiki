@@ -12,6 +12,7 @@
 ### Treatment
 
 #### [Intubation](https://github.com/OHDSI/Covid-19/wiki/Intubation)
+#### [Non-invasive ventilation](https://github.com/OHDSI/Covid-19/wiki/Non-invasive-ventilation)
 
 
 ***
