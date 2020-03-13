@@ -71,6 +71,6 @@
 
 |before|after|
 |---|---|
-|(U07.1) 2019-nCoV 급성 호흡기 질환   2019-nCoV acute respiratory disease|(U07.1) 코로나바이러스질환 2019[코로나-19]   Coronavirus disease 2019[COVID-19||
+|(U07.1) 2019-nCoV 급성 호흡기 질환  2019-nCoV acute respiratory disease|(U07.1) 코로나바이러스질환 2019[코로나-19]  Coronavirus disease 2019[COVID-19]||
 
 
