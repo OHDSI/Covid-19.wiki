@@ -20,6 +20,7 @@
 ### Comorbidity
 #### [HIV&AIDS](https://github.com/OHDSI/Covid-19/wiki/HIV&AIDS)
 #### [Asthma](https://github.com/OHDSI/Covid-19/wiki/Asthma)
+#### [Chronic lung disease](https://github.com/OHDSI/Covid-19/wiki/Chronic-lung-disease)
 
 ***
 ***
