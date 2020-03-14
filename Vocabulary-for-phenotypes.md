@@ -16,7 +16,10 @@
 #### [Extracorporeal membrane oxygenation (ECMO)](https://github.com/OHDSI/Covid-19/wiki/Extracorporeal-membrane-oxygenation-(ECMO))
 #### [Invasive ventilation](https://github.com/OHDSI/Covid-19/wiki/Invasive-ventilation)
 #### [Ventilator care](https://github.com/OHDSI/Covid-19/wiki/Ventilator-care)
+
+### Comorbidity
 #### [HIV&AIDS](https://github.com/OHDSI/Covid-19/wiki/HIV&AIDS)
+#### [Asthma](https://github.com/OHDSI/Covid-19/wiki/Asthma)
 
 ***
 ***
