@@ -1,6 +1,7 @@
 # The list of vocabulary for phenotypes
 
 ### This is to collect and verify existing vocabularies. Please don't use for phenotype definition. 
+### As a result of this, a new version of vocabularies will be released very soon.
 
 ### Diagnosis
 
