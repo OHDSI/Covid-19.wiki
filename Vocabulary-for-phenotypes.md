@@ -14,6 +14,7 @@
 #### [Intubation](https://github.com/OHDSI/Covid-19/wiki/Intubation)
 #### [Non-invasive ventilation](https://github.com/OHDSI/Covid-19/wiki/Non-invasive-ventilation)
 #### [Extracorporeal membrane oxygenation (ECMO)](https://github.com/OHDSI/Covid-19/wiki/Extracorporeal-membrane-oxygenation-(ECMO))
+#### [Invasive ventilation](https://github.com/OHDSI/Covid-19/wiki/Invasive-ventilation)
 
 ***
 ***
