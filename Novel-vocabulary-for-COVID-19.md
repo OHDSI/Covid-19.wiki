@@ -31,6 +31,7 @@
 |source_voc_id|source_code|Eng|synonym|valid_start|valid_end
 |---|---|---|---|---|---|
 |KCD7|Z208|Contact with and exposure to other communicable diseases|기타 감염 질환에 접촉 및 노출|2020-01-04||
+|KCD7|Z209|Contact with and (suspected) exposure to unspecified communicable disease|기타 전염성 질환에 접촉 및 노출|||
 
 ### Isolation due to COVID-19
 
@@ -42,7 +43,6 @@
 
 |source_voc_id|source_code|Eng|synonym|valid_start|valid_end
 |---|---|---|---|---|---|
-|KCD7|Z209|Special test for COVID-19|기타 바이러스질환에 대한 특수 선별검사|2020-01-04|2020-02-03|
 |KCD7|Z115|Special test for COVID-19|기타 바이러스질환에 대한 특수 선별검사|2020-02-03||
 
 ### Change notice of COVID-19 associated KCD7 codes
