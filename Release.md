@@ -29,13 +29,10 @@ In order to support Standard coding with COVED-19 related concepts, we created X
 
 <details><summary><strong>Click to expand - ICD10CM mapping example</strong></summary>
 <p>
-source_vocabulary_id|source_code|target_concept_name|target_concept_code|target_domain_id|target_concept_class_id|target_vocabulary_id
-|---|---|---|---|---|---|---|
-ICD10CM|B97.29+J98.8|Respiratory infection caused by severe acute respiratory syndrome coronavirus 2|OMOP generatedXXXXX|Condition|Clinical Finding|OMOP Extension
-ICD10CM|B97.29+J22|Infection of lower respiratory tract caused by severe acute respiratory syndrome coronavirus 2|OMOP generatedXXXXX|Condition|Clinical Finding|OMOP Extension
-ICD10CM|B97.29+J40|Bronchitis caused by severe acute respiratory syndrome coronavirus 2|OMOP generatedXXXXX|Condition|Clinical Finding|OMOP Extension
-ICD10CM|B97.29+J20.8|Acute bronchitis caused by severe acute respiratory syndrome coronavirus 2|OMOP generatedXXXXX|Condition|Clinical Finding|OMOP Extension
-ICD10CM|B97.29+J12.89|Pneumonia caused by 2019 novel coronavirus|1240551000000105|Condition|Clinical Finding|SNOMED
-ICD10CM|B97.29+J80|Acute respiratory distress syndrome (ARDS) caused by severe acute respiratory syndrome coronavirus 2|OMOP generatedXXXXX|Condition|Clinical Finding|OMOP Extension
+
+source_vocabulary_id|source_code|target_concept_id|target_concept_name|target_domain_id|target_vocabulary_id
+|---|---|---|---|---|---|
+|||||||
+
 </p>
 </details>
