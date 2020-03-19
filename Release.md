@@ -105,10 +105,31 @@ concept_id|concept_name|domain_id|vocabulary_id|concept_class_id
 
 ### 4. Instructions for ETL.
 
-#### 4.1 The COVID-19 diagnosis Standard terminology.
+#### 4.1 The usage of previously existing codes for COVID-19 coding in timing context.
+
+When COVID-19 appeared, the coding systems around the world were not able to provide immediate solution for coding. On this reason, the coding was and being performed by the usage of previously existing non-specific codes or their combinations.
+To address this issue, we do not change the previously existing mappings for the codes that are not specifically created for the COVID-19. This is a task of ETL to asses such codes in the timing context and to map them properly: using old mappings from concept_relationship table in pre-epidemic period and using the described rules during the epidemic.
+
+
+#### 4.2 The COVID-19 diagnosis Standard terminology.
 SNOMED [‘Disease caused by severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311061) is the main representative concept, with a mixed pool (SNOMED, OMOP Extension) of concepts hierarchically under this concept, which should be selected based on granularity.
 
-#### 4.2 ICD10CM mapping to Standard terminology.
+
+#### 4.3 Emergency use codes.
+Emergency use codes (ICD10, KCD7, ICD10CN) were mapped in vocabularies to SNOMED [‘Disease caused by severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311061) and might be ETLed using the concept_relationship if coded separately. In case of using of dual coding, the combination of COVID-19-specific code and manifestations-specific code should be ETLed in the same way as described for ICD10CM.
+
+<details><summary><strong>Click to expand - Emergency use codes and mapping</strong></summary>
+<p>
+
+concept_id|concept_name|domain_id|vocabulary_id|target_concept_id|target_concept_name|target_domain_id|target_vocabulary_id
+|---|---|---|---|---|---|---|---|
+||||||||
+
+</p>
+</details>
+
+
+#### 4.4 ICD10CM mapping to Standard terminology.
 
 For ICD10CM, instead of adding COVID-19 directly, the CDC introduced [coding guidelines](https://www.cdc.gov/nchs/data/icd/ICD-10-CM-Official-Coding-Gudance-Interim-Advice-coronavirus-feb-20-2020.pdf) based on post-coordination of codes. They have to be ETLed as following:
 
@@ -127,21 +148,12 @@ ICD10CM|B97.29+J80|756044|Acute respiratory distress syndrome (ARDS) caused by s
 </p>
 </details>
 
-#### 4.3 Emergency use codes.
-Emergency use codes (ICD10, KCD7, ICD10CN) were mapped in vocabularies to SNOMED [‘Disease caused by severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311061) and might be ETLed using the concept_relationship if coded separately. In case of using of dual coding, the combination of COVID-19-specific code and manifestations-specific code should be ETLed in the same way as described for ICD10CM.
 
-<details><summary><strong>Click to expand - Emergency use codes and mapping</strong></summary>
-<p>
-
-concept_id|concept_name|domain_id|vocabulary_id|target_concept_id|target_concept_name|target_domain_id|target_vocabulary_id
-|---|---|---|---|---|---|---|---|
-||||||||
-
-</p>
-</details>
+##### **Note: These mappings are not incorporated to the concept_relationship table and just demonstrate the example of how the source data should be converted during ETL.
 
 
-#### 4.4 New Visit introduction.
+
+#### 4.5 New Visit introduction.
 In order to represent the fact of patient's isolation or being under investigation, the Visit concepts were added. Such information should be ETLs in the following way:
 
 <details><summary><strong>Click to expand - Mapping to Visit Domain</strong></summary>
@@ -158,7 +170,7 @@ CDC case definition|Person under investigation|32761|Person Under Investigation 
 
 ##### **Note: These mappings are not incorporated to the concept_relationship table and just demonstrate the example of how the source data should be converted during ETL.
 
-#### 4.5 COVID-19 case definition and suspected COVID-19.
+#### 4.6 COVID-19 case definition and suspected COVID-19.
 A representation of the patient's status (in accordance to COVID-19 case defenition) should be implemented using the condition_status_concept_id field in the following way:
 
 <details><summary><strong>Click to expand - Mapping to Condition Status</strong></summary>
@@ -179,7 +191,7 @@ ICD10CM|B97.29|4194404|Disorder confirmed|Observation|SNOMED
 
 ##### **Note: These mappings are not incorporated to the concept_relationship table and just demonstrate the example of how the source data should be converted during ETL.
 
-#### 4.6 Testing laboratory type.
+#### 4.7 Testing laboratory type.
 In order to represent the laboratory that performed testing, the measurement_type_concept_id field should be used in the following way:
 
 <details><summary><strong>Click to expand - Mapping to measurement type</strong></summary>
@@ -196,16 +208,21 @@ HCPCS|U0002|44818702|Lab result|Type Concept|Meas Type
 ##### **Note: These mappings are not incorporated to the concept_relationship table and just demonstrate the example of how the source data should be converted during ETL.
 
 
-#### 4.7 SARS-CoV-2 testing Standard terminology.
+#### 4.8 SARS-CoV-2 testing Standard terminology.
 
-#### 4.8 SARS-CoV-2 Exposure/Suspected exposure Standard terminology.
+#### 4.9 SARS-CoV-2 Exposure/Suspected exposure Standard terminology.
 
-#### 4.9 SARS-CoV-2 History of Exposure/Suspected exposure Standard terminology.
+#### 4.10 SARS-CoV-2 History of Exposure/Suspected exposure Standard terminology.
 
-#### 4.10 History of travelling Standard terminology.
-
-#### 4.11 History of Animal exposure Standard terminology.
+#### 4.11 History of travelling Standard terminology.
 
 #### 4.12 History of Animal exposure Standard terminology.
+
+#### 4.13 History of Animal exposure Standard terminology.
+
+
+
+
+
 
 
