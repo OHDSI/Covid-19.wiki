@@ -4,7 +4,6 @@
 |domain_id|concept_id|concept_name|concept_code|voc_id
 |---|---|---|---|---|
 Procedure|46257585|Extracorporeal membrane oxygenation (ECMO)/extracorporeal life support (ECLS) provided by physician|1022227|CPT4
-Procedure|2788034|Extracorporeal Membrane Oxygenation, Continuous|5A15223|ICD10PCS
 Procedure|1531632|Extracorporeal Oxygenation, Membrane, Central|5A1522F|ICD10PCS
 Procedure|1531631|Extracorporeal Oxygenation, Membrane, Peripheral Veno-arterial|5A1522G|ICD10PCS
 Procedure|1531630|Extracorporeal Oxygenation, Membrane, Peripheral Veno-venous|5A1522H|ICD10PCS
