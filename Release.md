@@ -10,7 +10,7 @@ A number of vocabularies updated and added concepts around COVID-19. We incorpor
 <details><summary><strong>Click to expand - New concepts added</strong></summary>
 <p>
 
-concept_id|concept_name|domain_id|vocabulary_id|concept_class_id|concept_code
+concept_id|concept_name|domain_id|voc_id|concept_class_id|concept_code
 |---|---|---|---|---|---|
 700360|Infectious agent detection by nucleic acid (DNA or RNA); severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) (Coronavirus disease [COVID-19]), amplified probe technique|Procedure|CPT4|CPT4|87635
 40218805|Testing for SARS-CoV-2 in CDC laboratory|Observation|HCPCS|HCPCS|U0001
