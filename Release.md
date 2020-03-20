@@ -5,8 +5,6 @@ Friends: This is an ad-hoc release for the purpose of creating harmonized data a
 
 ### 1. Revised mapping of new and existing concepts.
 
-We identified relevant [existing concepts](https://github.com/OHDSI/COVID-19/tree/vocabularies_for_phenotypes/Vocabulary/sql/phenotypes) potentially used in cohort definitions for COVID-19 study-a-thon and subsequent research.
-
 1.1 Existing mappings review/update.
 
 1.2 De-novo mapping of unmapped concepts (ICD10, ICD10CM, ICD10CN, KCD7, Read, EDI, LOINC).
@@ -387,6 +385,9 @@ HCPCS|U0002|44818702|Lab result|Type Concept|Meas Type
 
 
 
+Condition status
 
 
+Disease suspcted We identified relevant [existing concepts](https://github.com/OHDSI/COVID-19/tree/vocabularies_for_phenotypes/Vocabulary/sql/phenotypes) potentially used in cohort definitions for COVID-19 study-a-thon and subsequent research.
 
+"Has associated finding (SNOMED)"
