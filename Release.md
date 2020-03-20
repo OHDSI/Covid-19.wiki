@@ -5,14 +5,100 @@
  
 ### 1. New COVID-19 related concept.
 
-A number of vocabularies updated and added concepts around COVID-19. We incorporated them into Standard Concept (SNOMED, LOINC, CPT4, HCPCS) and non-standard source Concepts (ICD10, KCD7, ICD10CN).
+A number of vocabularies updated and added concepts around COVID-19. We incorporated them into Standard concepts (SNOMED, LOINC, CPT4, HCPCS) and non-standard Source concepts (ICD10, KCD7, ICD10CN).
 
 <details><summary><strong>Click to expand - New concepts added</strong></summary>
 <p>
 
-concept_id|concept_name|domain_id|vocabulary_id
-|---|---|---|---|
-|||||
+concept_id|concept_name|domain_id|vocabulary_id|concept_class_id|concept_code
+|---|---|---|---|---|---|
+700360|Infectious agent detection by nucleic acid (DNA or RNA); severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) (Coronavirus disease [COVID-19]), amplified probe technique|Procedure|CPT4|CPT4|87635
+40218805|Testing for SARS-CoV-2 in CDC laboratory|Observation|HCPCS|HCPCS|U0001
+40218804|Testing for SARS-CoV-2 in non-CDC laboratory|Observation|HCPCS|HCPCS|U0002
+45756093|Emergency use of U07.1 \| Disease caused by severe acute respiratory syndrome coronavirus 2|Condition|ICD10|ICD10 code|U07.1
+710159|Confirmed COVID-19, excluding pneumonia (machine translation)|Observation|ICD10CN|ICD10 code|U07.100x002
+710158|COVID-19 (machine translation)|Observation|ICD10CN|ICD10 code|U07.100
+710155|COVID-19 pneumonia (machine translation)|Observation|ICD10CN|ICD10 code|U07.100x003
+710156|COVID-19 pneumonia (machine translation)|Observation|ICD10CN|ICD10 code|U07.100x001
+710160|Emergency use of U07.1 \| Disease caused by severe acute respiratory syndrome coronavirus 2|Observation|ICD10CN|ICD10 code|U07.1
+710157|Suspected case of COVID-19 (machine translation)|Procedure|ICD10CN|ICD10 code|Z03.800x001
+42501115|Emergency use of U07.1 \| Disease caused by severe acute respiratory syndrome coronavirus 2|Condition|KCD7|KCD7 code|U07.1
+586414|Novel coronavirus infection|Condition|KCD7|KCD7 code|U18.1
+586415|Provisional assignment of new diseases or emergency use|Condition|KCD7|KCD7 code|U18
+706164|Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Respiratory specimen by NAA with probe detection|Measurement|LOINC|Lab Test|94501-4
+706162|Respiratory viral pathogens DNA and RNA panel - Respiratory specimen Qualitative by NAA with probe detection|Measurement|LOINC|Lab Test|94499-1
+706166|SARS coronavirus 2 E gene [Cycle Threshold #] in Unspecified specimen by NAA with probe detection|Measurement|LOINC|Lab Test|94509-7
+706174|SARS coronavirus 2 E gene [Presence] in Unspecified specimen by NAA with probe detection|Measurement|LOINC|Lab Test|94315-9
+706181|SARS coronavirus 2 IgG Ab [Presence] in Serum or Plasma by Immunoassay|Measurement|LOINC|Lab Test|94507-1
+706177|SARS coronavirus 2 IgG Ab [Units/volume] in Serum or Plasma by Immunoassay|Measurement|LOINC|Lab Test|94505-5
+706179|SARS coronavirus 2 IgG and IgM panel - Serum or Plasma by Immunoassay|Measurement|LOINC|Lab Test|94504-8
+706176|SARS coronavirus 2 IgG and IgM panel - Serum or Plasma Qualitative by Immunoassay|Measurement|LOINC|Lab Test|94503-0
+706180|SARS coronavirus 2 IgM Ab [Presence] in Serum or Plasma by Immunoassay|Measurement|LOINC|Lab Test|94508-9
+706178|SARS coronavirus 2 IgM Ab [Units/volume] in Serum or Plasma by Immunoassay|Measurement|LOINC|Lab Test|94506-3
+706167|SARS coronavirus 2 N gene [Cycle Threshold #] in Unspecified specimen by NAA with probe detection|Measurement|LOINC|Lab Test|94510-5
+706157|SARS coronavirus 2 N gene [Cycle Threshold #] in Unspecified specimen by Nucleic acid amplification using primer-probe set N1|Measurement|LOINC|Lab Test|94311-8
+706155|SARS coronavirus 2 N gene [Cycle Threshold #] in Unspecified specimen by Nucleic acid amplification using primer-probe set N2|Measurement|LOINC|Lab Test|94312-6
+706161|SARS coronavirus 2 N gene [Presence] in Respiratory specimen by NAA with probe detection|Measurement|LOINC|Lab Test|94533-7
+706175|SARS coronavirus 2 N gene [Presence] in Unspecified specimen by NAA with probe detection|Measurement|LOINC|Lab Test|94316-7
+706156|SARS coronavirus 2 N gene [Presence] in Unspecified specimen by Nucleic acid amplification using primer-probe set N1|Measurement|LOINC|Lab Test|94307-6
+706154|SARS coronavirus 2 N gene [Presence] in Unspecified specimen by Nucleic acid amplification using primer-probe set N2|Measurement|LOINC|Lab Test|94308-4
+706168|SARS coronavirus 2 ORF1ab region [Cycle Threshold #] in Unspecified specimen by NAA with probe detection|Measurement|LOINC|Lab Test|94511-3
+706160|SARS coronavirus 2 RdRp gene [Presence] in Respiratory specimen by NAA with probe detection|Measurement|LOINC|Lab Test|94534-5
+706173|SARS coronavirus 2 RdRp gene [Presence] in Unspecified specimen by NAA with probe detection|Measurement|LOINC|Lab Test|94314-2
+706158|SARS Coronavirus 2 RNA panel - Respiratory specimen by NAA with probe detection|Measurement|LOINC|Lab Test|94531-1
+706169|SARS Coronavirus 2 RNA panel - Unspecified specimen by NAA with probe detection|Measurement|LOINC|Lab Test|94306-8
+706163|SARS coronavirus 2 RNA [Presence] in Respiratory specimen by NAA with probe detection|Measurement|LOINC|Lab Test|94500-6
+706170|SARS coronavirus 2 RNA [Presence] in Unspecified specimen by NAA with probe detection|Measurement|LOINC|Lab Test|94309-2
+706159|SARS coronavirus+SARS-like coronavirus+SARS coronavirus 2+MERS coronavirus RNA [Presence] in Respiratory specimen by NAA with probe detection|Measurement|LOINC|Lab Test|94532-9
+706165|SARS coronavirus+SARS-like coronavirus+SARS coronavirus 2 RNA [Presence] in Respiratory specimen by NAA with probe detection|Measurement|LOINC|Lab Test|94502-2
+706172|SARS-like Coronavirus N gene [Cycle Threshold #] in Unspecified specimen by NAA with probe detection|Measurement|LOINC|Lab Test|94313-4
+706171|SARS-like Coronavirus N gene [Presence] in Unspecified specimen by NAA with probe detection|Measurement|LOINC|Lab Test|94310-0
+37310269|Disease caused by 2019 novel coronavirus|Condition|SNOMED|Clinical Finding|1240751000000100
+37311061|Disease caused by severe acute respiratory syndrome coronavirus 2|Condition|SNOMED|Clinical Finding|840539006
+37310284|Encephalopathy caused by 2019 novel coronavirus|Condition|SNOMED|Clinical Finding|1240561000000108
+37310283|Gastroenteritis caused by 2019 novel coronavirus|Condition|SNOMED|Clinical Finding|1240571000000101
+37310286|Infection of upper respiratory tract caused by 2019 novel coronavirus|Condition|SNOMED|Clinical Finding|1240541000000107
+37310287|Myocarditis caused by 2019 novel coronavirus|Condition|SNOMED|Clinical Finding|1240531000000103
+37310254|Otitis media caused by 2019 novel coronavirus|Condition|SNOMED|Clinical Finding|1240521000000100
+37310285|Pneumonia caused by 2019 novel coronavirus|Condition|SNOMED|Clinical Finding|1240551000000105
+37310268|Suspected disease caused by 2019 novel coronavirus|Condition|SNOMED|Context-dependent|1240761000000102
+37311060|Suspected disease caused by severe acute respiratory coronavirus 2|Condition|SNOMED|Context-dependent|840544004
+37310282|2019 novel coronavirus detected|Measurement|SNOMED|Clinical Finding|1240581000000104
+37310281|2019 novel coronavirus not detected|Measurement|SNOMED|Clinical Finding|1240591000000102
+37310255|Detection of 2019 novel coronavirus using polymerase chain reaction technique|Measurement|SNOMED|Procedure|1240511000000106
+37310258|Measurement of 2019 novel coronavirus antibody|Measurement|SNOMED|Procedure|1240461000000109
+37310257|Measurement of 2019 novel coronavirus antigen|Measurement|SNOMED|Procedure|1240471000000102
+37310279|Did not attend 2019 novel coronavirus vaccination|Observation|SNOMED|Clinical Finding|1240631000000102
+37310280|High priority for 2019 novel coronavirus vaccination|Observation|SNOMED|Clinical Finding|1240601000000108
+37310277|2019 novel coronavirus vaccination contraindicated|Observation|SNOMED|Context-dependent|1240661000000107
+37310278|2019 novel coronavirus vaccination declined|Observation|SNOMED|Context-dependent|1240651000000109
+37310267|2019 novel coronavirus vaccination invitation short message service text message sent|Observation|SNOMED|Context-dependent|1240781000000106
+37310275|2019 novel coronavirus vaccination not done|Observation|SNOMED|Context-dependent|1240681000000103
+37310276|2019 novel coronavirus vaccination not indicated|Observation|SNOMED|Context-dependent|1240671000000100
+37310274|2019 novel coronavirus vaccine not available|Observation|SNOMED|Context-dependent|1240701000000101
+37310271|Advice given about 2019 novel coronavirus by telephone|Observation|SNOMED|Context-dependent|1240731000000107
+37310272|Advice given about 2019 novel coronavirus infection|Observation|SNOMED|Context-dependent|1240721000000105
+37310273|Educated about 2019 novel coronavirus infection|Observation|SNOMED|Context-dependent|1240711000000104
+37310260|Close exposure to 2019 novel coronavirus infection|Observation|SNOMED|Event|1240441000000108
+37310261|Exposure to 2019 novel coronavirus infection|Observation|SNOMED|Event|1240431000000104
+37311059|Exposure to severe acute respiratory syndrome coronavirus 2|Observation|SNOMED|Event|840546002
+37310270|2019 novel coronavirus serology|Observation|SNOMED|Observable Entity|1240741000000103
+37310266|2019 novel coronavirus|Observation|SNOMED|Organism|1240381000000105
+37311065|Severe acute respiratory syndrome coronavirus 2|Observation|SNOMED|Organism|840533007
+37310259|Telephone consultation for suspected 2019 novel coronavirus|Observation|SNOMED|Procedure|1240451000000106
+37310262|Serotype 2019 novel coronavirus|Observation|SNOMED|Qualifier Value|1240421000000101
+37310264|Antibody to 2019 novel coronavirus|Observation|SNOMED|Substance|1240401000000105
+37311063|Antibody to severe acute respiratory syndrome coronavirus 2|Observation|SNOMED|Substance|840535000
+37310265|Antigen of 2019 novel coronavirus|Observation|SNOMED|Substance|1240391000000107
+37311062|Antigen of severe acute respiratory syndrome coronavirus 2|Observation|SNOMED|Substance|840536004
+37310263|Ribonucleic acid of 2019 novel coronavirus|Observation|SNOMED|Substance|1240411000000107
+37310256|2019 novel coronavirus vaccination|Procedure|SNOMED|Procedure|1240491000000103
+37311064|Severe acute respiratory syndrome coronavirus 2 vaccination|Procedure|SNOMED|Procedure|840534001
+
+
+
+
+
 
 </p>
 </details>
