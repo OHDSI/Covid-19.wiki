@@ -7,11 +7,9 @@ Friends: This is an ad-hoc release for the purpose of creating harmonized data a
 
 We identified relevant [existing concepts](https://github.com/OHDSI/COVID-19/tree/vocabularies_for_phenotypes/Vocabulary/sql/phenotypes) potentially used in cohort definitions for COVID-19 study-a-thon and subsequent research.
 
-[We worked on](https://github.com/OHDSI/Covid-19/wiki/Vocabularies-Progress-status):
-
-#### 1.1 Existing mappings review/update.
-#### 1.2 De-novo mapping of unmapped concepts (ICD10, ICD10CM, ICD10CN, KCD7, Read, EDI, LOINC).
-#### 1.3 Domain reassignments, e.g. some tests to Measurement Domain and [suspected diseases](http://athena.ohdsi.org/search-terms/terms/4219847) to Condition Domain. 
+1.1 Existing mappings review/update.
+1.2 De-novo mapping of unmapped concepts (ICD10, ICD10CM, ICD10CN, KCD7, Read, EDI, LOINC).
+1.3 Domain reassignments, e.g. some tests to Measurement Domain and [suspected diseases](http://athena.ohdsi.org/search-terms/terms/4219847) to Condition Domain. 
 
 <details><summary>Click to expand - Concepts with updated Domain.</summary>
 <p>
