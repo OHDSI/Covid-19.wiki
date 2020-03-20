@@ -3,14 +3,62 @@
 
 ### Here is what we changed compared to the previous routine releases:
  
-### 1. New COVID-19 related concept.
+ 
+ ### 1. Revised mapping of new and existing concepts.
+
+We identified relevant [existing concepts](https://github.com/OHDSI/COVID-19/tree/vocabularies_for_phenotypes/Vocabulary/sql/phenotypes) potentially used in cohort definitions for COVID-19 study-a-thon and subsequent research.
+
+<strong>[We worked on](https://github.com/OHDSI/Covid-19/wiki/Vocabularies-Progress-status):</strong>
+
+#### 1.1 Existing mappings review/update.
+#### 1.2 De-novo mapping of unmapped concepts (ICD10, ICD10CM, ICD10CN, KCD7, Read, EDI, LOINC).
+#### 1.3 Domain reassignments, e.g. some tests to Measurement Domain & [suspected diseases](http://athena.ohdsi.org/search-terms/terms/4219847) to Condition Domain. 
+
+
+<details><summary><strong>Click to expand - Concepts with updated Domain </strong></summary>
+<p>
+
+old_domain_id|new_domain_id|concept_id|concept_name|vocabulary_id|concept_class_id
+|---|---|---|---|---|---|
+Observation|Condition|4219847|Disease suspected|SNOMED|Clinical Finding|41769001
+Condition|Measurement|764933|Virus not detected|SNOMED|Clinical Finding|871000124102
+Condition|Measurement|4038778|O/E -skin temperature abnormal|SNOMED|Clinical Finding|163633002
+Condition|Measurement|4039791|O/E - rectal temperature|SNOMED|Clinical Finding|164294007
+Condition|Measurement|4039792|O/E - core temperature|SNOMED|Clinical Finding|164295008
+Condition|Measurement|4039794|O/E - temperature normal|SNOMED|Clinical Finding|164300005
+Condition|Measurement|4039795|O/E - temperature elevated|SNOMED|Clinical Finding|164303007
+Condition|Measurement|4039796|O/E - hyperpyrexia - greater than 40.5 degrees Celsius|SNOMED|Clinical Finding|164304001
+Condition|Measurement|4040104|O/E - groin temperature|SNOMED|Clinical Finding|164293001
+Condition|Measurement|4040106|O/E - temperature low|SNOMED|Clinical Finding|164301009
+Condition|Measurement|4040267|O/E - fever - general|SNOMED|Clinical Finding|164285001
+Condition|Measurement|4040474|O/E - method fever registered|SNOMED|Clinical Finding|164290003
+Condition|Measurement|4040476|O/E - axillary temperature|SNOMED|Clinical Finding|164292006
+Condition|Measurement|4061901|O/E - rate of respiration|SNOMED|Clinical Finding|162913005
+Condition|Measurement|4077057|O/E - oral temperature|SNOMED|Clinical Finding|275874003
+Condition|Measurement|4141062|Fever greater than 100.4 Fahrenheit|SNOMED|Clinical Finding|426000000
+Condition|Measurement|4151775|O/E - tympanic temperature|SNOMED|Clinical Finding|315632006
+Condition|Measurement|4164378|O/E - hyperpyrexia|SNOMED|Clinical Finding|274308003
+Condition|Measurement|4231947|Virus present|SNOMED|Clinical Finding|438508001
+Condition|Measurement|4276586|Finding of HIV status|SNOMED|Clinical Finding|365866002
+Condition|Measurement|37310281|2019 novel coronavirus not detected|SNOMED|Clinical Finding|1240591000000102
+Condition|Measurement|46272568|Bacteria present|SNOMED|Clinical Finding|710954001
+
+
+</p>
+</details>
+ 
+> **Note: All the descendants inherit the parent's Domain.
+ 
+***
+ 
+### 2. New COVID-19 related concept.
 
 A number of vocabularies updated and added concepts around COVID-19. We incorporated them into Standard concepts (SNOMED, LOINC, CPT4, HCPCS) and non-standard Source concepts (ICD10, KCD7, ICD10CN).
 
 <details><summary><strong>Click to expand - New concepts added</strong></summary>
 <p>
 
-concept_id|concept_name|domain_id|voc_id|concept_class_id|concept_code
+concept_id|concept_name|domain_id|vocabulary_id|concept_class_id|concept_code
 |---|---|---|---|---|---|
 700360|Infectious agent detection by nucleic acid (DNA or RNA); severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) (Coronavirus disease [COVID-19]), amplified probe technique|Procedure|CPT4|CPT4|87635
 40218805|Testing for SARS-CoV-2 in CDC laboratory|Observation|HCPCS|HCPCS|U0001
@@ -95,20 +143,30 @@ concept_id|concept_name|domain_id|voc_id|concept_class_id|concept_code
 37310256|2019 novel coronavirus vaccination|Procedure|SNOMED|Procedure|1240491000000103
 37311064|Severe acute respiratory syndrome coronavirus 2 vaccination|Procedure|SNOMED|Procedure|840534001
 
+</p>
+</details>
 
+There are some duplicates among them, so we made them non-Standard and remapped to unified Standard equivalent.
 
+<details><summary><strong>Click to expand - Remapped duplicates list</strong></summary>
+<p>
 
+concept_id|concept_name|vocabulary_id|relationship_id|target_concept_id|target_concept_name|target_vocabulary_id
+|---|---|---|---|---|---|---|
+37310256|2019 novel coronavirus vaccination|SNOMED|Maps to|37311064|Severe acute respiratory syndrome coronavirus 2 vaccination|SNOMED
+37310261|Exposure to 2019 novel coronavirus infection|SNOMED|Maps to|37311059|Exposure to severe acute respiratory syndrome coronavirus 2|SNOMED
+37310264|Antibody to 2019 novel coronavirus|SNOMED|Maps to|37311063|Antibody to severe acute respiratory syndrome coronavirus 2|SNOMED
+37310265|Antigen of 2019 novel coronavirus|SNOMED|Maps to|37311062|Antigen of severe acute respiratory syndrome coronavirus 2|SNOMED
+37310266|2019 novel coronavirus|SNOMED|Maps to|37311065|Severe acute respiratory syndrome coronavirus 2|SNOMED
+37310268|Suspected disease caused by 2019 novel coronavirus|SNOMED|Maps to|37311061|Disease caused by severe acute respiratory syndrome coronavirus 2|SNOMED
+37310269|Disease caused by 2019 novel coronavirus|SNOMED|Maps to|37311061|Disease caused by severe acute respiratory syndrome coronavirus 2|SNOMED
+37311060|Suspected disease caused by severe acute respiratory coronavirus 2|SNOMED|Maps to|37311061|Disease caused by severe acute respiratory syndrome coronavirus 2|SNOMED
 
 
 </p>
 </details>
 
-### 2. Revised mapping of new and existing concepts.
-
-We identified relevant [existing concepts](https://github.com/OHDSI/COVID-19/tree/vocabularies_for_phenotypes/Vocabulary/sql/phenotypes) potentially used in cohort definitions for COVID-19 study-a-thon and subsequent research. [We worked on](https://github.com/OHDSI/Covid-19/wiki/Vocabularies-Progress-status):
-- Existing mappings review/update.
-- De-novo mapping of unmapped concepts (ICD10, ICD10CM, ICD10CN, KCD7, Read, EDI, LOINC).
-- Domain reassignments, e.g. some tests to Measurement Domain & suspected diseases to Condition Domain. 
+***
 
 ### 3. New OMOP concepts.
 
@@ -187,19 +245,25 @@ concept_id|concept_name|domain_id|vocabulary_id|concept_class_id
 </p>
 </details>
 
-##### **Note: These are concepts that might be overwritten later by the authoritative vocabularies. But we will deprecate and upgrade them appropriately if and when that happens.
+> **Note: These are concepts that might be overwritten later by the authoritative vocabularies. But we will deprecate and upgrade them appropriately if and when that happens.
+
+***
 
 ### 4. Instructions for ETL.
 
 #### 4.1 The usage of previously existing codes for COVID-19 coding in timing context.
 
 When COVID-19 appeared, the coding systems around the world were not able to provide immediate solution for coding. On this reason, the coding was and being performed by the usage of previously existing non-specific codes or their combinations.
-To address this issue, we do not change the previously existing mappings for the codes that are not specifically created for the COVID-19. This is a task of ETL to asses such codes in the timing context and to map them properly: using old mappings from concept_relationship table in pre-epidemic period and using the described rules during the epidemic.
+To address this issue, we do not change the previously existing mappings for the codes that are not specifically created for the COVID-19. This is a task of ETL to asses such codes in the timing context and to map them properly:
+- using the old mappings from concept_relationship table (when coding is coming from pre-epidemic period);
+- using the rules described below (when coding is coming from epidemic period).
 
+***
 
 #### 4.2 The COVID-19 diagnosis Standard terminology.
 SNOMED [‘Disease caused by severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311061) is the main representative concept, with a mixed pool (SNOMED, OMOP Extension) of concepts hierarchically under this concept, which should be selected based on granularity.
 
+***
 
 #### 4.3 Emergency use codes.
 Emergency use codes (ICD10, KCD7, ICD10CN) were mapped in vocabularies to SNOMED [‘Disease caused by severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311061) and might be ETLed using the concept_relationship if coded separately. In case of using of dual coding, the combination of COVID-19-specific code and manifestations-specific code should be ETLed in the same way as described for ICD10CM.
@@ -214,6 +278,7 @@ concept_id|concept_name|domain_id|vocabulary_id|target_concept_id|target_concept
 </p>
 </details>
 
+***
 
 #### 4.4 ICD10CM mapping to Standard terminology.
 
@@ -235,9 +300,9 @@ ICD10CM|B97.29+J80|756044|Acute respiratory distress syndrome (ARDS) caused by s
 </details>
 
 
-##### **Note: These mappings are not incorporated to the concept_relationship table and just demonstrate the example of how the source data should be converted during ETL.
+> **Note: These mappings are not incorporated to the concept_relationship table and just demonstrate the example of how the source data should be converted during ETL.
 
-
+***
 
 #### 4.5 New Visit introduction.
 In order to represent the fact of patient's isolation or being under investigation, the Visit concepts were added. Such information should be ETLs in the following way:
@@ -254,7 +319,9 @@ CDC case definition|Person under investigation|32761|Person Under Investigation 
 </p>
 </details> 
 
-##### **Note: These mappings are not incorporated to the concept_relationship table and just demonstrate the example of how the source data should be converted during ETL.
+> **Note: These mappings are not incorporated to the concept_relationship table and just demonstrate the example of how the source data should be converted during ETL.
+
+***
 
 #### 4.6 COVID-19 case definition and suspected COVID-19.
 A representation of the patient's status (in accordance to COVID-19 case defenition) should be implemented using the condition_status_concept_id field in the following way:
@@ -275,7 +342,9 @@ ICD10CM|B97.29|4194404|Disorder confirmed|Observation|SNOMED
 </p>
 </details>
 
-##### **Note: These mappings are not incorporated to the concept_relationship table and just demonstrate the example of how the source data should be converted during ETL.
+> **Note: These mappings are not incorporated to the concept_relationship table and just demonstrate the example of how the source data should be converted during ETL.
+
+***
 
 #### 4.7 Testing laboratory type.
 In order to represent the laboratory that performed testing, the measurement_type_concept_id field should be used in the following way:
@@ -291,18 +360,29 @@ HCPCS|U0002|44818702|Lab result|Type Concept|Meas Type
 </p>
 </details>
 
-##### **Note: These mappings are not incorporated to the concept_relationship table and just demonstrate the example of how the source data should be converted during ETL.
+> **Note: These mappings are not incorporated to the concept_relationship table and just demonstrate the example of how the source data should be converted during ETL.
 
+***
 
 #### 4.8 SARS-CoV-2 testing Standard terminology.
 
+***
+
 #### 4.9 SARS-CoV-2 Exposure/Suspected exposure Standard terminology.
+
+***
 
 #### 4.10 SARS-CoV-2 History of Exposure/Suspected exposure Standard terminology.
 
+***
+
 #### 4.11 History of travelling Standard terminology.
 
+***
+
 #### 4.12 History of Animal exposure Standard terminology.
+
+***
 
 #### 4.13 History of Animal exposure Standard terminology.
 
