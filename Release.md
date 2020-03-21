@@ -257,7 +257,7 @@ Concept_id|Concept_name|Concept_code|vocabulary_id|relationship_id|target_Concep
 
 ### 2.2. ICD10CM codes
 
-For ICD10CM, instead of adding COVID-19 directly, the CDC introduced [coding guidelines](https://www.cdc.gov/nchs/data/icd/ICD-10-CM-Official-Coding-Gudance-Interim-Advice-coronavirus-feb-20-2020.pdf) based on post-coordination of existing codes. It is the responsibility of the ETL to detect these combinations (both corresponding records on the same day) and map them according to the table below.** Note** that the CONCEPT_RELATIONSHIP table cannot support the mapping of post-coordinated to pre-coordinated Concepts and therefore does not contain this mapping information.
+For ICD10CM, instead of adding COVID-19 directly, the CDC introduced [coding guidelines](https://www.cdc.gov/nchs/data/icd/ICD-10-CM-Official-Coding-Gudance-Interim-Advice-coronavirus-feb-20-2020.pdf) based on post-coordination of existing codes. It is the responsibility of the ETL to detect these combinations (both corresponding records on the same day) and map them according to the table below. **Note** that the CONCEPT_RELATIONSHIP table cannot support the mapping of post-coordinated to pre-coordinated Concepts and therefore does not contain this mapping information.
 
 <details><summary>Click to expand - ICD10CM combination mapping</summary><p>
 
@@ -279,7 +279,7 @@ When COVID-19 appeared, coding systems around the world were not prepared for th
 * Use the old mappings from the CONCEPT_RELATIONSHIP table for records from the pre-pandemic period
 * Map codes recorded during the pandemic period to Standard Concepts below
 
-The main Concept for the COVID-19 Condition should be SNOMED [‘Disease caused by severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311061). However, there is a number of more granular Condition Concepts from which you can select.** Note** that the selection of the right target Concept is the responsibility of the ETL script. The CONCEPT_RELATIONSHIP table does not offer any of these mappings.
+The main Concept for the COVID-19 Condition should be SNOMED [‘Disease caused by severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311061). However, there is a number of more granular Condition Concepts from which you can select. **Note** that the selection of the right target Concept is the responsibility of the ETL script. The CONCEPT_RELATIONSHIP table does not offer any of these mappings.
 
 <details><summary>Click to expand - Standard Concepts for COVID-19</summary><p>
 
@@ -303,7 +303,7 @@ Concept_id|Concept_name|domain_id|vocabulary_id
 
 ### 2.4. Patients quarantined or investigated
 
-After exposure to SARS-CoV-2, patients are routinely put into isolation or quarantine. Likewise, explicit investigation are carried out to track the infection chain and localize all other exposed people. For these healthcare  interactiosn specific to COVID-19, new Visit Concepts were added. Note that it is the responsibility of the ETL to identify these situations.** Note** that the CONCEPT_RELATIONSHIP table does not contain these default mappings.
+After exposure to SARS-CoV-2, patients are routinely put into isolation or quarantine. Likewise, explicit investigation are carried out to track the infection chain and localize all other exposed people. For these healthcare  interactiosn specific to COVID-19, new Visit Concepts were added. Note that it is the responsibility of the ETL to identify these situations. **Note** that the CONCEPT_RELATIONSHIP table does not contain these default mappings.
 
 <details><summary>Click to expand - New Visit Concepts</summary><p>
 
@@ -317,7 +317,7 @@ CDC case definition|Person under investigation|32761|Person Under Investigation 
 
 ### 2.5. Status of COVID-19 diagnoses
 
-Many people are being tested for COVID-19 infection, requiring several days. During this period, if inconclusive test results were obtained, the diagnosis of the patient is preliminary. This fact is not to be part of a pre-coordinated Condition, but should be declared through a record in the condition_status_Concept_id field in the CONDITION_OCCURRENCE table.** Note** that these mappings are NOT incorporated into the CONCEPT_RELATIONSHIP table:
+Many people are being tested for COVID-19 infection, requiring several days. During this period, if inconclusive test results were obtained, the diagnosis of the patient is preliminary. This fact is not to be part of a pre-coordinated Condition, but should be declared through a record in the condition_status_Concept_id field in the CONDITION_OCCURRENCE table. **Note** that these mappings are NOT incorporated into the CONCEPT_RELATIONSHIP table:
 
 <details><summary>Click to expand - Condition Status Concepts</summary><p>
 
@@ -339,7 +339,7 @@ Source codes related to oxygen therapy were mapped to RxNorm [Oxygen](http://ath
 
 ### 2.7. Testing laboratory
 
-COVID-19 testing is performed by diferent labs at different levels of quality. In order to represent the laboratory that performed testing, the measurement_type_Concept_id field in the table below should be used.** Note**  that these mappings are NOT incorporated to the CONCEPT_RELATIONSHIP table and just demonstrate the example of how the source data should be converted during ETL.
+COVID-19 testing is performed by diferent labs at different levels of quality. In order to represent the laboratory that performed testing, the measurement_type_Concept_id field in the table below should be used. **Note**  that these mappings are NOT incorporated to the CONCEPT_RELATIONSHIP table and just demonstrate the example of how the source data should be converted during ETL.
 
 <details><summary>Click to expand - Testing Lab Measurement Type Concepts</summary><p>
 
@@ -352,7 +352,7 @@ HCPCS|U0002|44818702|Lab result|Type Concept|Meas Type
 
 ### 2.8. SARS-CoV-2 testing
 
-OMOP Extension [‘Measurement of severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/756055) is the main representative Сщncept, with a mixed pool (SNOMED, OMOP Extension, LOINC, CPT4, HCPCS) of Concepts hierarchically under this Concept. It is the responsibility of the ETL to find the appropriate mapping, if supported vocabularies are not used.** Note**  that there are two Concepts that comprise the result of the measurement by itself (['2019 novel coronavirus detected'](http://athena.ohdsi.org/search-terms/terms/37310282) and '[2019 novel coronavirus not detected'](http://athena.ohdsi.org/search-terms/terms/37310281)), instead of splitting into Measurement Concept and Value Concept. All other Concepts are designed correctly.
+OMOP Extension [‘Measurement of severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/756055) is the main representative Сщncept, with a mixed pool (SNOMED, OMOP Extension, LOINC, CPT4, HCPCS) of Concepts hierarchically under this Concept. It is the responsibility of the ETL to find the appropriate mapping, if supported vocabularies are not used. **Note**  that there are two Concepts that comprise the result of the measurement by itself (['2019 novel coronavirus detected'](http://athena.ohdsi.org/search-terms/terms/37310282) and '[2019 novel coronavirus not detected'](http://athena.ohdsi.org/search-terms/terms/37310281)), instead of splitting into Measurement Concept and Value Concept. All other Concepts are designed correctly.
 
 <details><summary>Click to expand - SARS-CoV-2 testing Concepts</summary><p>
 
@@ -474,7 +474,7 @@ Concept_id|Concept_name|domain_id|vocabulary_id
 
 ### 2.11. History of travelling
 
-OMOP Extension [‘Travel in the 14 days prior to illness onset’](http://athena.ohdsi.org/search-terms/terms/756057) is the main representative Concept, with a pool of OMOP Extension Concepts placed hierarchically under this Concept. It is the responsibility of the ETL to select the right Concept with the appropriate granularity, if supported vocabularies are not used in the source data.** Note**  that these Concepts should be recorded with the date of collecting the fact, not the actual travel date.
+OMOP Extension [‘Travel in the 14 days prior to illness onset’](http://athena.ohdsi.org/search-terms/terms/756057) is the main representative Concept, with a pool of OMOP Extension Concepts placed hierarchically under this Concept. It is the responsibility of the ETL to select the right Concept with the appropriate granularity, if supported vocabularies are not used in the source data. **Note**  that these Concepts should be recorded with the date of collecting the fact, not the actual travel date.
 
 <details><summary>Click to expand - History of travelling Concepts</summary><p>
 
@@ -493,7 +493,7 @@ Concept_id|Concept_name|domain_id|vocabulary_id
 
 ### 2.12. History of animal exposure
 
-OMOP Extension [‘History of Animal exposure in the 14 days prior to illness onset’](http://athena.ohdsi.org/search-terms/terms/756063) is the main representative Concept, with a pool of OMOP Extension Concepts hierarchically under this Concept. It is the responsibility of the ETL to select the right Concept with the appropriate granularity, if supported vocabularies are not used in the source data.** Note**  that these Concepts should be recorded with the date of collecting the fact, not the actual exposure date.
+OMOP Extension [‘History of Animal exposure in the 14 days prior to illness onset’](http://athena.ohdsi.org/search-terms/terms/756063) is the main representative Concept, with a pool of OMOP Extension Concepts hierarchically under this Concept. It is the responsibility of the ETL to select the right Concept with the appropriate granularity, if supported vocabularies are not used in the source data. **Note**  that these Concepts should be recorded with the date of collecting the fact, not the actual exposure date.
 
 <details><summary>Click to expand - History of animal exposure Concepts</summary><p>
 
