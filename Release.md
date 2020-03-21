@@ -257,7 +257,7 @@ concept_id|concept_name|concept_code|vocabulary_id|relationship_id|target_concep
 
 ### 2.2. ICD10CM codes
 
-For ICD10CM, instead of adding COVID-19 directly, the CDC introduced [coding guidelines](https://www.cdc.gov/nchs/data/icd/ICD-10-CM-Official-Coding-Gudance-Interim-Advice-coronavirus-feb-20-2020.pdf) based on post-coordination of existing codes. It is the responsibility of the ETL to detect these combinations (both corresponding records on the same day) and map them according to the table below. The CONCEPT_RELATIONSHIP table cannot support the mapping of post-coordinated to pre-coordinated Concepts and therefore does not contain this mapping information.
+For ICD10CM, instead of adding COVID-19 directly, the CDC introduced [coding guidelines](https://www.cdc.gov/nchs/data/icd/ICD-10-CM-Official-Coding-Gudance-Interim-Advice-coronavirus-feb-20-2020.pdf) based on post-coordination of existing codes. It is the responsibility of the ETL to detect these combinations (both corresponding records on the same day) and map them according to the table below. **Note **that the CONCEPT_RELATIONSHIP table cannot support the mapping of post-coordinated to pre-coordinated Concepts and therefore does not contain this mapping information.
 
 <details><summary>Click to expand - ICD10CM combination mapping</summary><p>
 
@@ -279,7 +279,7 @@ When Covid-19 appeared, coding systems around the world were not prepared for th
 * Use the old mappings from the CONCEPT_RELATIONSHIP table for records from the pre-pandemic period
 * Map codes recorded during the pandemic period to Standard Concepts below
 
-The main Concept for the Covid-19 Condition should be SNOMED [‘Disease caused by severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311061). However, there is a number of more granular Condition Concepts from which you can select. Note that the selection of the right target Concept is the responsibility of the ETL script. The CONCEPT_RELATIONSHIP table does not offer any of these mappings.
+The main Concept for the Covid-19 Condition should be SNOMED [‘Disease caused by severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311061). However, there is a number of more granular Condition Concepts from which you can select. **Note **that the selection of the right target Concept is the responsibility of the ETL script. The CONCEPT_RELATIONSHIP table does not offer any of these mappings.
 
 <details><summary>Click to expand - Standard Concepts for Covid-19</summary><p>
 
@@ -301,9 +301,9 @@ concept_id|concept_name|domain_id|vocabulary_id
 
 </p></details>
 
-### 2.4. Patients quarantined or investigated.
+### 2.4. Patients quarantined or investigated
 
-After exposure to the Coronavirus, patients are routinely put into isolation or quarantine. Likewise, explicit investigation are carried out to track the infection chain and localize all other exposed people. For these healthcare  interactiosn specific to COVID-19, new Visit Concepts were added. Note that it is the responsibility of the ETL to identify these situations. The CONCEPT_RELATIONSHIP table does not contain default mappings.
+After exposure to the Coronavirus, patients are routinely put into isolation or quarantine. Likewise, explicit investigation are carried out to track the infection chain and localize all other exposed people. For these healthcare  interactiosn specific to COVID-19, new Visit Concepts were added. Note that it is the responsibility of the ETL to identify these situations. **Note **that the CONCEPT_RELATIONSHIP table does not contain these default mappings.
 
 <details><summary>Click to expand - New Visit Concepts</summary><p>
 
@@ -315,11 +315,11 @@ CDC case definition|Person under investigation|32761|Person Under Investigation 
 
 </p></details> 
 
-#### 2.5. COVID-19 case definition and suspected COVID-19.
-A representation of the patient's status (in accordance to COVID-19 case defenition) should be implemented using the condition_status_concept_id field in the following way:
+### 2.5. Status of COVID-19 diagnoses
 
-<details><summary>Click to expand - Mapping to Condition Status</summary>
-<p>
+Many people are being tested for COVID-19 infection, requiring several days. During this period, if inconclusive test results were obtained, the diagnosis of the patient is preliminary. This fact is not to be part of a pre-coordinated Condition, but should be declared through a record in the condition_status_concept_id field in the CONDITION_OCCURRENCE table. **Note** that these mappings are NOT incorporated into the CONCEPT_RELATIONSHIP table:
+
+<details><summary>Click to expand - Condition Status Concepts</summary><p>
 
 source_vocabulary_id|source_code|target_concept_id|target_concept_name|target_domain_id|target_vocabulary_id
 |---|---|---|---|---|---|
@@ -331,14 +331,9 @@ CDC case definition|Laboratory-confirmed case|4194404|Disorder confirmed|Observa
 WHO/ECDC case definition|Confirmed case|4194404|Disorder confirmed|Observation|SNOMED
 ICD10CM|B97.29|4194404|Disorder confirmed|Observation|SNOMED
 
-</p>
-</details>
+</p></details>
 
-> **Note: These mappings are NOT incorporated to the concept_relationship table and just demonstrate the example of how the source data should be converted during ETL.
-
-***
-
-#### 4.7 Testing laboratory type.
+### 4.7 Testing laboratory type.
 In order to represent the laboratory that performed testing, the measurement_type_concept_id field should be used in the following way:
 
 <details><summary>Click to expand - Mapping to measurement type</summary>
