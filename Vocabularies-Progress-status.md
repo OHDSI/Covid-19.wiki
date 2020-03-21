@@ -1,8 +1,7 @@
 This lists all conceptual entities relevant to Covid-19, and their review status by the Vocabulary Team:
 
-### Progress status:
 
-Concept-set|Group|Priority|Status
+Entity|Group|Priority|Status
 |---|---|---|---|
 Influenza|Diagnosis|H|Done
 Influenza (complicated)|Diagnosis|H|Done
