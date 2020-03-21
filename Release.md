@@ -1,22 +1,19 @@
-### ETL instructions for conversions of data assets for the purpose of research of COVID-19.
-
 This is an ad-hoc release for the purpose of creating harmonized data assets for our Covid-19 Study-a-thon on the 26-Mar-2020. This documentation has two parts: 1. The changes made to the vocabularies and 2. Instructions for folks ETLing data assets into the OMOP CDM.
 
 ## 1. Vocabulary changes
   
- ### 1. Revised mapping of new and existing concepts.
+### 2a. Revised mapping of new and existing concepts.
 
 We identified relevant [existing concepts](https://github.com/OHDSI/COVID-19/tree/vocabularies_for_phenotypes/Vocabulary/sql/phenotypes) potentially used in cohort definitions for COVID-19 study-a-thon and subsequent research.
 [We worked on](https://github.com/OHDSI/Covid-19/wiki/Vocabularies-Progress-status):
 
 #### 1.1 Existing mappings review/update.
 #### 1.2 De-novo mapping of unmapped concepts (ICD10, ICD10CM, ICD10CN, KCD7, Read, EDI, LOINC).
-#### 1.3 Domain reassignments, e.g. some tests to Measurement Domain & [suspected diseases](http://athena.ohdsi.org/search-terms/terms/4219847) to Condition Domain. 
 
+#### 1.3 Domain reassignments, e.g. some tests to Measurement Domain & [suspected diseases](http://athena.ohdsi.org/search-terms/terms/4219847) to Condition Domain. 
 
 <details><summary>Click to expand - Concepts with updated Domain </summary>
 <p>
-
 old_domain_id|new_domain_id|concept_id|concept_name
 |---|---|---|---|
 Observation|Condition|4219847|Disease suspected|SNOMED
@@ -41,11 +38,7 @@ Condition|Measurement|4231947|Virus present|SNOMED
 Condition|Measurement|4276586|Finding of HIV status|SNOMED
 Condition|Measurement|37310281|2019 novel coronavirus not detected|SNOMED
 Condition|Measurement|46272568|Bacteria present|SNOMED
-
-
-
-</p>
-</details>
+</p></details>
  
 > **Note: All the descendants inherit the parent's Domain.
  
