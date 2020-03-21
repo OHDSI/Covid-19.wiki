@@ -1,10 +1,10 @@
-This is an ad-hoc release for the purpose of creating harmonized data assets for our Covid-19 Study-a-thon on the 26-Mar-2020. This documentation has two parts: 1. The changes made to the vocabularies and 2. Instructions for folks ETLing data assets into the OMOP CDM. 
+This is an ad-hoc release for the purpose of creating harmonized data assets for our COVID-19 Study-a-thon on the 26-Mar-2020. This documentation has two parts: 1. The changes made to the vocabularies and 2. Instructions for folks ETLing data assets into the OMOP CDM. 
 
 **Note: **If you are involved in ETL please make sure to take a look at the instructions below. The reason is that there will be exceptions from the standard mapping rules applied during normal ETL, which are due to the provisional nature of some of the vocabulary artifacts.
 
 ## 1. Vocabulary changes
 
-We identified relevant clinical entities that will potentially be used in definitions of COVID-19 study-a-thon cohorts and subsequent research. These were prioritized and [processed accordingly](https://github.com/OHDSI/Covid-19/wiki/Vocabularies-Progress-status). For each, we performed the following tasks:
+We identified relevant clinical entities that will potentially be used in definitions of COVID-19 study-a-thon cohorts and subsequent research. These were prioritized and [processed accordingly](https://github.com/OHDSI/COVID-19/wiki/Vocabularies-Progress-status). For each, we performed the following tasks:
 
 ### 1.1. Incorporation of novel Concepts
 
@@ -153,7 +153,7 @@ Condition|Measurement|46272568|Bacteria present|SNOMED
 
 ### 1.4. Creation of _de novo_ Concepts
 
-To cover the entire semantic space we looked at various CRFs from prospective Covid-19 studies, we created 64 new Concepts of an ‘OMOP Extension’ placeholder vocabulary with various Domain assignments. These Concepts were mostly pre-coordinated Concepts between Covid-19 and its complications as well as various scenarios of exposure to the disease. All Concepts were placed into existing SNOMED and LOINC hierarchies. We expect some of them to be overwritten by the authoritative vocabularies at a later point in time, and we will deprecate and upgrade them appropriately if and when that happens.
+To cover the entire semantic space we looked at various CRFs from prospective COVID-19 studies, we created 64 new Concepts of an ‘OMOP Extension’ placeholder vocabulary with various Domain assignments. These Concepts were mostly pre-coordinated Concepts between COVID-19 and its complications as well as various scenarios of exposure to the disease. All Concepts were placed into existing SNOMED and LOINC hierarchies. We expect some of them to be overwritten by the authoritative vocabularies at a later point in time, and we will deprecate and upgrade them appropriately if and when that happens.
 
 <details><summary>Click to expand - Newly created Concepts</summary><p>
 
@@ -234,7 +234,7 @@ All mappings between Source and Standard Concepts were reviewed and revised, and
 
 ### 2.1. ICD10 Emergency Use Codes
 
-Emergency use codes U07.1 in ICD10 and related vocabularies (U18.1 in KCD7, U07.100 in ICD10CN) are reserved for situations, where the vocabulary contained in an EHR or other electronic system cannot be updated quickly enough. These codes can be temporary placeholders until a new proper code is assigned and percolated to the applications. This mechanism has been employed for Covid-19. We therefore added a 'Maps to' record to the CONCEPT_RELATIONSHIP table cross-linking these Emergency Use Codes to SNOMED [‘Disease caused by severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311061). 
+Emergency use codes U07.1 in ICD10 and related vocabularies (U18.1 in KCD7, U07.100 in ICD10CN) are reserved for situations, where the vocabulary contained in an EHR or other electronic system cannot be updated quickly enough. These codes can be temporary placeholders until a new proper code is assigned and percolated to the applications. This mechanism has been employed for COVID-19. We therefore added a 'Maps to' record to the CONCEPT_RELATIONSHIP table cross-linking these Emergency Use Codes to SNOMED [‘Disease caused by severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311061). 
 
 However, if these codes are used in predefined code combinations like in the case of ICD10CM (see below), it is the responsibility of the ETL to apply appropriate mappings. The CONCEPT_RELATIONSHIP table is not designed to support mapping of code combinations to pre-coordinated Concepts.
 
@@ -274,14 +274,14 @@ ICD10CM|B97.29+J80|756044|Acute respiratory distress syndrome (ARDS) caused by s
 
 ### 2.3. Other situations where generic codes are temporarily used 
 
-When Covid-19 appeared, coding systems around the world were not prepared for the rapidly spreading condition. As a result, preexisting non-specific codes or combination thereof started to appear in data or were instructed to be used. Since the use of these generic codes is temporary and differs from before the outbreak, we did not create mappings to Covid-19-related Concepts. It is therefore the task of the ETL to asses such codes in the context of the Covid-19 timing and to map them properly:
+When COVID-19 appeared, coding systems around the world were not prepared for the rapidly spreading condition. As a result, preexisting non-specific codes or combination thereof started to appear in data or were instructed to be used. Since the use of these generic codes is temporary and differs from before the outbreak, we did not create mappings to COVID-19-related Concepts. It is therefore the task of the ETL to asses such codes in the context of the COVID-19 timing and to map them properly:
 
 * Use the old mappings from the CONCEPT_RELATIONSHIP table for records from the pre-pandemic period
 * Map codes recorded during the pandemic period to Standard Concepts below
 
-The main Concept for the Covid-19 Condition should be SNOMED [‘Disease caused by severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311061). However, there is a number of more granular Condition Concepts from which you can select. **Note **that the selection of the right target Concept is the responsibility of the ETL script. The CONCEPT_RELATIONSHIP table does not offer any of these mappings.
+The main Concept for the COVID-19 Condition should be SNOMED [‘Disease caused by severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311061). However, there is a number of more granular Condition Concepts from which you can select. **Note **that the selection of the right target Concept is the responsibility of the ETL script. The CONCEPT_RELATIONSHIP table does not offer any of these mappings.
 
-<details><summary>Click to expand - Standard Concepts for Covid-19</summary><p>
+<details><summary>Click to expand - Standard Concepts for COVID-19</summary><p>
 
 Concept_id|Concept_name|domain_id|vocabulary_id
 |---|---|---|---|
@@ -339,7 +339,7 @@ Source codes related to oxygen therapy were mapped to RxNorm [Oxygen](http://ath
 
 ### 2.7. Testing laboratory
 
-Covid-19 testing is performed by diferent labs at different levels of quality. In order to represent the laboratory that performed testing, the measurement_type_Concept_id field in the table below should be used. **Note ** that these mappings are NOT incorporated to the CONCEPT_RELATIONSHIP table and just demonstrate the example of how the source data should be converted during ETL.
+COVID-19 testing is performed by diferent labs at different levels of quality. In order to represent the laboratory that performed testing, the measurement_type_Concept_id field in the table below should be used. **Note ** that these mappings are NOT incorporated to the CONCEPT_RELATIONSHIP table and just demonstrate the example of how the source data should be converted during ETL.
 
 <details><summary>Click to expand - Testing Lab Measurement Type Concepts</summary><p>
 
