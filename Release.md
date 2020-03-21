@@ -1,4 +1,6 @@
-This is an ad-hoc release for the purpose of creating harmonized data assets for our Covid-19 Study-a-thon on the 26-Mar-2020. This documentation has two parts: 1. The changes made to the vocabularies and 2. Instructions for folks ETLing data assets into the OMOP CDM.
+This is an ad-hoc release for the purpose of creating harmonized data assets for our Covid-19 Study-a-thon on the 26-Mar-2020. This documentation has two parts: 1. The changes made to the vocabularies and 2. Instructions for folks ETLing data assets into the OMOP CDM. 
+
+**Note: **If you are involved in ETL please make sure to take a look at the instructions below. The reason is that there will be exceptions from the standard mapping rules applied during normal ETL, which are due to the provisional nature of some of the vocabulary artifacts.
 
 ## 1. Vocabulary changes
 
@@ -149,7 +151,7 @@ Condition|Measurement|46272568|Bacteria present|SNOMED
 
 </p></details>
 
-### 1.4. Creation of _de novo_ Concepts.
+### 1.4. Creation of _de novo_ Concepts
 
 To cover the entire semantic space we looked at various CRFs from prospective Covid-19 studies, we created 64 new concepts of an ‘OMOP Extension’ placeholder vocabulary with various Domain assignments. These concepts were mostly pre-coordinated concepts between Covid-19 and its complications as well as various scenarios of exposure to the disease. All Concepts were placed into existing SNOMED and LOINC hierarchies. We expect some of them to be overwritten by the authoritative vocabularies at a later point in time, and we will deprecate and upgrade them appropriately if and when that happens.
 
@@ -224,51 +226,17 @@ concept_id|concept_name|domain_id|vocabulary_id
 
 </p></details>
 
-### 1.5. Revision of mapping for new and existing Concepts.
+### 1.5. Revision of mapping for new and existing Concepts
 
 All mappings between Source and Standard Concepts were reviewed, and de-novo mapping of unmapped Concepts (ICD10, ICD10CM, ICD10CN, KCD7, Read, EDI, LOINC) created.
 
-## 2. Instructions for ETL.
+## 2. Instructions for ETL
 
-#### 4.1 The usage of previously existing codes for COVID-19 coding in timing context.
+### 2.1. ICD10 Emergency Use Codes
 
-When COVID-19 appeared, the coding systems around the world were not able to provide immediate solution for coding. On this reason, the coding was and being performed by the usage of previously existing non-specific codes or their combinations.
-To address this issue, we do not change the previously existing mappings for the codes that are not specifically created for the COVID-19. This is a task of ETL to asses such codes in the timing context and to map them properly:
-- using the old mappings from concept_relationship table (when coding is coming from pre-epidemic period);
-- using the rules described below (when coding is coming from epidemic period).
+Emergency use codes U07.1 in ICD10 and related vocabularies (U18.1 in KCD7, U07.100 in ICD10CN) are reserved for situations, where the vocabulary contained in an EHR or other electronic system cannot be updated quickly enough. These codes can be temporary placeholders until a new proper code is assigned and percolated to the applications. This mechanism has been employed for Covid-19. We therefore added a 'Maps to' record to the CONCEPT_RELATIONSHIP table cross-linking these Emergency Use Codes to SNOMED [‘Disease caused by severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311061). 
 
-***
-
-#### 4.2 The COVID-19 diagnosis Standard terminology.
-SNOMED [‘Disease caused by severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311061) is the main representative concept, with a mixed pool (SNOMED, OMOP Extension) of concepts hierarchically under this concept, which should be selected based on source granularity.
-
-<details><summary>Click to expand - COVID-19 diagnosis Standard terminology</summary><p>
-
-concept_id|concept_name|domain_id|vocabulary_id
-|---|---|---|---|
-756023|Acute bronchitis caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
-756044|Acute respiratory distress syndrome (ARDS) caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
-756061|Asymptomatic infection caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
-756031|Bronchitis caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
-756081|Infection of lower respiratory tract caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
-756039|Respiratory infection caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
-37311061|Disease caused by severe acute respiratory syndrome coronavirus 2|Condition|SNOMED
-37310284|Encephalopathy caused by 2019 novel coronavirus|Condition|SNOMED
-37310283|Gastroenteritis caused by 2019 novel coronavirus|Condition|SNOMED
-37310286|Infection of upper respiratory tract caused by 2019 novel coronavirus|Condition|SNOMED
-37310287|Myocarditis caused by 2019 novel coronavirus|Condition|SNOMED
-37310254|Otitis media caused by 2019 novel coronavirus|Condition|SNOMED
-37310285|Pneumonia caused by 2019 novel coronavirus|Condition|SNOMED
-
-
-</p>
-</details>
-
-
-***
-
-#### 4.3 Emergency use codes.
-Emergency use codes (ICD10, KCD7, ICD10CN) were mapped in vocabularies to SNOMED [‘Disease caused by severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311061) and might be ETLed using the concept_relationship if coded separately. In case of using of dual coding, the combination of COVID-19-specific code and manifestations-specific code should be ETLed in the same way as described below for ICD10CM.
+However, these codes are also case of using of dual coding, the combination of COVID-19-specific code and manifestations-specific code should be ETLed in the same way as described below for ICD10CM.
 
 <details><summary>Click to expand - Emergency use codes and mapping</summary>
 <p>
@@ -286,11 +254,36 @@ concept_id|concept_name|concept_code|vocabulary_id|relationship_id|target_concep
 42501115|Emergency use of U07.1 \| Disease caused by severe acute respiratory syndrome coronavirus 2|U07.1|KCD7|Maps to|37311061|Disease caused by severe acute respiratory syndrome coronavirus 2|SNOMED
 45756093|Emergency use of U07.1 \| Disease caused by severe acute respiratory syndrome coronavirus 2|U07.1|ICD10|Maps to|37311061|Disease caused by severe acute respiratory syndrome coronavirus 2|SNOMED
 
+</p></details>
 
-</p>
-</details>
+### 2.2. Generic codes temporarily used to represent Covid-19-related entities
 
-***
+When Covid-19 appeared, coding systems around the world were not prepared for the rapidly spreading condition. As a result, folks started using or were instructed to use preexisting non-specific codes or combinations thereof . Since the use of these generic codes is temporary and differs from before the outbreak, we did not create mappings to Covid-19-related Concepts. It is therefore the task of the ETL to asses such codes in the context of the Covid-19 timing and to map them properly:
+
+* Use the old mappings from the CONCEPT_RELATIONSHIP table for records from the pre-pandemic period
+* Map codes recorded during the pandemic period to Standard Concepts below
+
+The main Concept for the Covid-19 Condition should be SNOMED [‘Disease caused by severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311061). However, there is a number of more granular Condition Concepts from which you can select:
+
+<details><summary>Click to expand - Standard Concepts for Covid-19</summary><p>
+
+concept_id|concept_name|domain_id|vocabulary_id
+|---|---|---|---|
+756023|Acute bronchitis caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
+756044|Acute respiratory distress syndrome (ARDS) caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
+756061|Asymptomatic infection caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
+756031|Bronchitis caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
+756081|Infection of lower respiratory tract caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
+756039|Respiratory infection caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
+37311061|Disease caused by severe acute respiratory syndrome coronavirus 2|Condition|SNOMED
+37310284|Encephalopathy caused by 2019 novel coronavirus|Condition|SNOMED
+37310283|Gastroenteritis caused by 2019 novel coronavirus|Condition|SNOMED
+37310286|Infection of upper respiratory tract caused by 2019 novel coronavirus|Condition|SNOMED
+37310287|Myocarditis caused by 2019 novel coronavirus|Condition|SNOMED
+37310254|Otitis media caused by 2019 novel coronavirus|Condition|SNOMED
+37310285|Pneumonia caused by 2019 novel coronavirus|Condition|SNOMED
+
+</p></details>
 
 #### 4.4 ICD10CM mapping to Standard terminology.
 
