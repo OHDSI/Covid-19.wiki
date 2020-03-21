@@ -236,10 +236,9 @@ All mappings between Source and Standard Concepts were reviewed, and de-novo map
 
 Emergency use codes U07.1 in ICD10 and related vocabularies (U18.1 in KCD7, U07.100 in ICD10CN) are reserved for situations, where the vocabulary contained in an EHR or other electronic system cannot be updated quickly enough. These codes can be temporary placeholders until a new proper code is assigned and percolated to the applications. This mechanism has been employed for Covid-19. We therefore added a 'Maps to' record to the CONCEPT_RELATIONSHIP table cross-linking these Emergency Use Codes to SNOMED [‘Disease caused by severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311061). 
 
-However, these codes are also case of using of dual coding, the combination of COVID-19-specific code and manifestations-specific code should be ETLed in the same way as described below for ICD10CM.
+However, if these codes are used in predefined code combinations like in the case of ICD10CM (see below), it is the responsibility of the ETL to apply appropriate mappings. The CONCEPT_RELATIONSHIP table is not designed to support mapping of code combinations to pre-coordinated Concepts.
 
-<details><summary>Click to expand - Emergency use codes and mapping</summary>
-<p>
+<details><summary>Click to expand - Emergency use codes and mapping</summary><p>
 
 concept_id|concept_name|concept_code|vocabulary_id|relationship_id|target_concept_id|target_concept_name|target_vocabulary_id
 |---|---|---|---|---|---|---|---|
@@ -256,14 +255,31 @@ concept_id|concept_name|concept_code|vocabulary_id|relationship_id|target_concep
 
 </p></details>
 
-### 2.2. Generic codes temporarily used to represent Covid-19-related entities
+### 2.2. ICD10CM codes
 
-When Covid-19 appeared, coding systems around the world were not prepared for the rapidly spreading condition. As a result, folks started using or were instructed to use preexisting non-specific codes or combinations thereof . Since the use of these generic codes is temporary and differs from before the outbreak, we did not create mappings to Covid-19-related Concepts. It is therefore the task of the ETL to asses such codes in the context of the Covid-19 timing and to map them properly:
+For ICD10CM, instead of adding COVID-19 directly, the CDC introduced [coding guidelines](https://www.cdc.gov/nchs/data/icd/ICD-10-CM-Official-Coding-Gudance-Interim-Advice-coronavirus-feb-20-2020.pdf) based on post-coordination of existing codes. It is the responsibility of the ETL to detect these combinations (both corresponding records on the same day) and map them according to the table below. The CONCEPT_RELATIONSHIP table cannot support the mapping of post-coordinated to pre-coordinated Concepts and therefore does not contain this mapping information.
+
+<details><summary>Click to expand - ICD10CM combination mapping</summary><p>
+
+source_vocabulary_id|source_code combo|target_concept_id|target_concept_name|target_domain_id|target_vocabulary_id
+|---|---|---|---|---|---|
+ICD10CM|B97.29+J98.8|756039|Respiratory infection caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
+ICD10CM|B97.29+J22|756081|Infection of lower respiratory tract caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
+ICD10CM|B97.29+J40|756031|Bronchitis caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
+ICD10CM|B97.29+J20.8|756023|Acute bronchitis caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
+ICD10CM|B97.29+J12.89|37310285|Pneumonia caused by 2019 novel coronavirus|Condition|SNOMED
+ICD10CM|B97.29+J80|756044|Acute respiratory distress syndrome (ARDS) caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
+
+</p></details>
+
+### 2.3. Other situations where generic codes are temporarily used 
+
+When Covid-19 appeared, coding systems around the world were not prepared for the rapidly spreading condition. As a result, preexisting non-specific codes or combination thereof started to appear in data or were instructed to be used. Since the use of these generic codes is temporary and differs from before the outbreak, we did not create mappings to Covid-19-related Concepts. It is therefore the task of the ETL to asses such codes in the context of the Covid-19 timing and to map them properly:
 
 * Use the old mappings from the CONCEPT_RELATIONSHIP table for records from the pre-pandemic period
 * Map codes recorded during the pandemic period to Standard Concepts below
 
-The main Concept for the Covid-19 Condition should be SNOMED [‘Disease caused by severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311061). However, there is a number of more granular Condition Concepts from which you can select:
+The main Concept for the Covid-19 Condition should be SNOMED [‘Disease caused by severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311061). However, there is a number of more granular Condition Concepts from which you can select. Note that the selection of the right target Concept is the responsibility of the ETL script. The CONCEPT_RELATIONSHIP table does not offer any of these mappings.
 
 <details><summary>Click to expand - Standard Concepts for Covid-19</summary><p>
 
@@ -285,35 +301,11 @@ concept_id|concept_name|domain_id|vocabulary_id
 
 </p></details>
 
-#### 4.4 ICD10CM mapping to Standard terminology.
+### 2.4. Patients quarantined or investigated.
 
-For ICD10CM, instead of adding COVID-19 directly, the CDC introduced [coding guidelines](https://www.cdc.gov/nchs/data/icd/ICD-10-CM-Official-Coding-Gudance-Interim-Advice-coronavirus-feb-20-2020.pdf) based on post-coordination of codes. They have to be ETLed as following:
+After exposure to the Coronavirus, patients are routinely put into isolation or quarantine. Likewise, explicit investigation are carried out to track the infection chain and localize all other exposed people. For these healthcare  interactiosn specific to COVID-19, new Visit Concepts were added. Note that it is the responsibility of the ETL to identify these situations. The CONCEPT_RELATIONSHIP table does not contain default mappings.
 
-<details><summary>Click to expand - ICD10CM mapping example</summary>
-<p>
-
-source_vocabulary_id|source_code|target_concept_id|target_concept_name|target_domain_id|target_vocabulary_id
-|---|---|---|---|---|---|
-ICD10CM|B97.29+J98.8|756039|Respiratory infection caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
-ICD10CM|B97.29+J22|756081|Infection of lower respiratory tract caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
-ICD10CM|B97.29+J40|756031|Bronchitis caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
-ICD10CM|B97.29+J20.8|756023|Acute bronchitis caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
-ICD10CM|B97.29+J12.89|37310285|Pneumonia caused by 2019 novel coronavirus|Condition|SNOMED
-ICD10CM|B97.29+J80|756044|Acute respiratory distress syndrome (ARDS) caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
-
-</p>
-</details>
-
-
-> **Note: These mappings are NOT incorporated to the concept_relationship table and just demonstrate the example of how the source data should be converted during ETL.
-
-***
-
-#### 4.5 New Visit introduction.
-In order to represent the fact of patient's isolation or being under investigation, the Visit concepts were added. Such information should be ETLs in the following way:
-
-<details><summary>Click to expand - Mapping to Visit Domain</summary>
-<p>
+<details><summary>Click to expand - New Visit Concepts</summary><p>
 
 source_vocabulary_id|source_code|target_concept_id|target_concept_name|target_domain_id|target_vocabulary_id
 |---|---|---|---|---|---|
@@ -321,14 +313,9 @@ CDC case definition|Person under investigation|32761|Person Under Investigation 
 |-|-|32759|Home isolation|Visit|Visit
 |-|-|32760|Isolation in inpatient setting|Visit|Visit
 
-</p>
-</details> 
+</p></details> 
 
-> **Note: These mappings are NOT incorporated to the concept_relationship table and just demonstrate the example of how the source data should be converted during ETL.
-
-***
-
-#### 4.6 COVID-19 case definition and suspected COVID-19.
+#### 2.5. COVID-19 case definition and suspected COVID-19.
 A representation of the patient's status (in accordance to COVID-19 case defenition) should be implemented using the condition_status_concept_id field in the following way:
 
 <details><summary>Click to expand - Mapping to Condition Status</summary>
