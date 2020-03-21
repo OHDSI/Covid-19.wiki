@@ -350,12 +350,11 @@ HCPCS|U0002|44818702|Lab result|Type Concept|Meas Type
 
 </p></details>
 
-### 2.8. SARS-CoV-2 testing Standard terminology.
+### 2.8. SARS-CoV-2 testing
 
-OMOP Extension [‘Measurement of severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/756055) is the main representative concept, with a mixed pool (SNOMED, OMOP Extension, LOINC, CPT4, HCPCS) of concepts hierarchically under this concept, which should be selected based on source granularity.
+OMOP Extension [‘Measurement of severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/756055) is the main representative Сщncept, with a mixed pool (SNOMED, OMOP Extension, LOINC, CPT4, HCPCS) of concepts hierarchically under this concept. It is the responsibility of the ETL to find the appropriate mapping, if supported vocabularies are not used. **Note ** that there are two Concepts that comprise the result of the measurement by itself (['2019 novel coronavirus detected'](http://athena.ohdsi.org/search-terms/terms/37310282) and '[2019 novel coronavirus not detected'](http://athena.ohdsi.org/search-terms/terms/37310281)), instead of splitting into Measurement Concept and Value Concept. All other Concepts are designed correctly.
 
-<details><summary>Click to expand - SARS-CoV-2 testing Standard terminology</summary>
-<p>
+<details><summary>Click to expand - SARS-CoV-2 testing Concepts</summary><p>
 
 concept_id|concept_name|domain_id|vocabulary_id
 |---|---|---|---|
@@ -401,23 +400,15 @@ concept_id|concept_name|domain_id|vocabulary_id
 37310258|Measurement of 2019 novel coronavirus antibody|Measurement|SNOMED
 37310257|Measurement of 2019 novel coronavirus antigen|Measurement|SNOMED
 
-</p>
-</details>
+</p></details>
 
-> **Note: There are 2 Measurement concepts that comprise the result of the measurement by itself (['2019 novel coronavirus detected'](http://athena.ohdsi.org/search-terms/terms/37310282) and '[2019 novel coronavirus not detected'](http://athena.ohdsi.org/search-terms/terms/37310281)). The rest expect the result in the value_as_concept_id or value_as_number fields.
+### 2.9. SARS-CoV-2 exposure/suspected exposure 
 
+SNOMED [‘Exposure to severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311059) is the main representative Concept, with a mixed pool (SNOMED, OMOP Extension) of concepts placed hierarchically under this Concept. It is the responsibility of the ETL to select the right Concept with the appropriate granularity, if supported vocabularies are not used in the source data. This hierarchy includes both confirmed and suspected exposures placed under the OMOP Extension ['Suspected exposure to severe acute respiratory syndrome coronavirus 2'](http://athena.ohdsi.org/search-terms/terms/756083) concept. There is no split like for Conditions between fact and suspicion.
 
-***
+Use these concepts if the date of the exposure is known and can be recorded as the time stamp of the Observation. If not, use the History of exposure (see below).
 
-#### 4.9 SARS-CoV-2 Exposure/Suspected exposure Standard terminology.
-
-
-SNOMED [‘Exposure to severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311059) is the main representative concept, with a mixed pool (SNOMED, OMOP Extension) of concepts hierarchically under this concept, which should be selected based on source granularity.
-This hierarchy includes both confirmed and suspected exposures placed under the OMOP Extension ['Suspected exposure to severe acute respiratory syndrome coronavirus 2'](http://athena.ohdsi.org/search-terms/terms/756083) concept.
-
-
-<details><summary>Click to expand - SARS-CoV-2 Exposure/Suspected exposure Standard terminology</summary>
-<p>
+<details><summary>Click to expand - SARS-CoV-2 Exposure/Suspected exposure Standard terminology</summary><p>
 
 concept_id|concept_name|domain_id|vocabulary_id
 |---|---|---|---|
@@ -445,23 +436,15 @@ concept_id|concept_name|domain_id|vocabulary_id
 37310260|Close exposure to 2019 novel coronavirus infection|Observation|SNOMED
 37311059|Exposure to severe acute respiratory syndrome coronavirus 2|Observation|SNOMED
 
-</p>
-</details>
+</p></details>
 
+### 2.10. History of SARS-CoV-2 exposure/suspected exposure 
 
-> **Note: These concepts should be used when the actual date of exposure in known and would be recorded in the observation_date field.
+OMOP Extension [‘History of Exposure to severe acute respiratory syndrome coronavirus 2 in the 14 days prior to illness onset’](http://athena.ohdsi.org/search-terms/terms/756066) is the main representative concept, with a mixed pool (SNOMED, OMOP Extension) of concepts placed hierarchically under this Concept. It is the responsibility of the ETL to select the right Concept with the appropriate granularity, if supported vocabularies are not used in the source data. This hierarchy includes both confirmed and suspected histories of exposures in the OMOP Extension ['History of Suspected exposure to severe acute respiratory syndrome coronavirus 2 in the 14 days prior to illness onset'](http://athena.ohdsi.org/search-terms/terms/756048) concept.
 
+Use these concepts if the date of the actual exposure is unknown. The time stamp of the Observation refers to the date of recording of the fact, not the exposure. If the date is known, use exposure Concepts (see above) 
 
-***
-
-#### 4.10 SARS-CoV-2 History of Exposure/Suspected exposure Standard terminology.
-
-OMOP Extension [‘History of Exposure to severe acute respiratory syndrome coronavirus 2 in the 14 days prior to illness onset’](http://athena.ohdsi.org/search-terms/terms/756066) is the main representative concept, with a mixed pool (SNOMED, OMOP Extension) of concepts hierarchically under this concept, which should be selected based on source granularity.
-This hierarchy includes both confirmed and suspected Histories of exposures placed under the OMOP Extension ['History of Suspected exposure to severe acute respiratory syndrome coronavirus 2 in the 14 days prior to illness onset'](http://athena.ohdsi.org/search-terms/terms/756048) concept.
-
-
-<details><summary>Click to expand - SARS-CoV-2 History of Exposure/Suspected exposure Standard terminology</summary>
-<p>
+<details><summary>Click to expand - SARS-CoV-2 History of Exposure/Suspected exposure Concepts</summary><p>
 
 concept_id|concept_name|domain_id|vocabulary_id
 |---|---|---|---|
@@ -487,9 +470,7 @@ concept_id|concept_name|domain_id|vocabulary_id
 756049|History of Suspected exposure (but ruled out after evaluation) to severe acute respiratory syndrome coronavirus 2 in the 14 days prior to illness onset|Observation|OMOP Extension
 756048|History of Suspected exposure to severe acute respiratory syndrome coronavirus 2 in the 14 days prior to illness onset|Observation|OMOP Extension
 
-
-</p>
-</details>
+</p></details>
 
 
 > **Note: These concepts should be used when the actual date of exposure in unknown, but it's known that exposure has happened in the 14 days prior to illness onset. The date of information capturing should be recorded in the observation_date field.
