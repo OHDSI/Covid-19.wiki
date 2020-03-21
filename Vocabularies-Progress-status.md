@@ -1,5 +1,4 @@
-# The list of vocabulary for phenotypes
-
+This lists all conceptual entities relevant to Covid-19, and their review status by the Vocabulary Team:
 
 ### Progress status:
 
