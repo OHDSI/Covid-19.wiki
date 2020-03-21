@@ -228,7 +228,7 @@ concept_id|concept_name|domain_id|vocabulary_id
 
 ### 1.5. Revision of mapping for new and existing Concepts
 
-All mappings between Source and Standard Concepts were reviewed, and de-novo mapping of unmapped Concepts (ICD10, ICD10CM, ICD10CN, KCD7, Read, EDI, LOINC) created.
+All mappings between Source and Standard Concepts were reviewed and revised, and de-novo mapping of unmapped Concepts (ICD10, ICD10CM, ICD10CN, KCD7, Read, EDI, LOINC) created.
 
 ## 2. Instructions for ETL
 
@@ -303,7 +303,7 @@ concept_id|concept_name|domain_id|vocabulary_id
 
 ### 2.4. Patients quarantined or investigated
 
-After exposure to the Coronavirus, patients are routinely put into isolation or quarantine. Likewise, explicit investigation are carried out to track the infection chain and localize all other exposed people. For these healthcare  interactiosn specific to COVID-19, new Visit Concepts were added. Note that it is the responsibility of the ETL to identify these situations. **Note **that the CONCEPT_RELATIONSHIP table does not contain these default mappings.
+After exposure to SARS-CoV-2, patients are routinely put into isolation or quarantine. Likewise, explicit investigation are carried out to track the infection chain and localize all other exposed people. For these healthcare  interactiosn specific to COVID-19, new Visit Concepts were added. Note that it is the responsibility of the ETL to identify these situations. **Note **that the CONCEPT_RELATIONSHIP table does not contain these default mappings.
 
 <details><summary>Click to expand - New Visit Concepts</summary><p>
 
@@ -333,25 +333,24 @@ ICD10CM|B97.29|4194404|Disorder confirmed|Observation|SNOMED
 
 </p></details>
 
-### 4.7 Testing laboratory type.
-In order to represent the laboratory that performed testing, the measurement_type_concept_id field should be used in the following way:
+### 2.6. Oxygen therapy
 
-<details><summary>Click to expand - Mapping to measurement type</summary>
-<p>
+Source codes related to oxygen therapy were mapped to RxNorm [Oxygen](http://athena.ohdsi.org/search-terms/terms/19025274) ingredient in addition to existing mapping to Procedure Domainю. It is therefore expected that these will create records in both the DRUG_EXPOSURE and PROCEDURE_OCCURRENCE tables.
+
+### 2.7. Testing laboratory
+
+Covid-19 testing is performed by diferent labs at different levels of quality. In order to represent the laboratory that performed testing, the measurement_type_concept_id field in the table below should be used. **Note ** that these mappings are NOT incorporated to the CONCEPT_RELATIONSHIP table and just demonstrate the example of how the source data should be converted during ETL.
+
+<details><summary>Click to expand - Testing Lab Measurement Type Concepts</summary><p>
 
 source_vocabulary_id|source_code|target_concept_id|target_concept_name|target_domain_id|target_vocabulary_id
 |---|---|---|---|---|---|
 HCPCS|U0001|32762|Reference Lab result|Type Concept|Meas Type
 HCPCS|U0002|44818702|Lab result|Type Concept|Meas Type
 
-</p>
-</details>
+</p></details>
 
-> **Note: These mappings are NOT incorporated to the concept_relationship table and just demonstrate the example of how the source data should be converted during ETL.
-
-***
-
-#### 4.8 SARS-CoV-2 testing Standard terminology.
+### 2.8. SARS-CoV-2 testing Standard terminology.
 
 OMOP Extension [‘Measurement of severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/756055) is the main representative concept, with a mixed pool (SNOMED, OMOP Extension, LOINC, CPT4, HCPCS) of concepts hierarchically under this concept, which should be selected based on source granularity.
 
