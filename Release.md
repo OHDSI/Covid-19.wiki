@@ -1,8 +1,8 @@
-# Under construction - will be released soon
-# ETL instructions for conversions of data assets for the purpose of research of COVID-19.
+### ETL instructions for conversions of data assets for the purpose of research of COVID-19.
 
-### Friends: This is an ad-hoc release for the purpose of creating harmonized data assets for our Covid-19 Study-a-thon on the 26-Mar-2020. Here is what you need to know about this release and how it differs from the usual releases:
+This is an ad-hoc release for the purpose of creating harmonized data assets for our Covid-19 Study-a-thon on the 26-Mar-2020. This documentation has two parts: 1. The changes made to the vocabularies and 2. Instructions for folks ETLing data assets into the OMOP CDM.
 
+## 1. Vocabulary changes
   
  ### 1. Revised mapping of new and existing concepts.
 
