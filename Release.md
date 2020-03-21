@@ -1,56 +1,14 @@
 This is an ad-hoc release for the purpose of creating harmonized data assets for our Covid-19 Study-a-thon on the 26-Mar-2020. This documentation has two parts: 1. The changes made to the vocabularies and 2. Instructions for folks ETLing data assets into the OMOP CDM.
 
 ## 1. Vocabulary changes
-  
-### 2a. Revised mapping of new and existing concepts.
 
-We identified relevant [existing concepts](https://github.com/OHDSI/COVID-19/tree/vocabularies_for_phenotypes/Vocabulary/sql/phenotypes) potentially used in cohort definitions for COVID-19 study-a-thon and subsequent research.
-[We worked on](https://github.com/OHDSI/Covid-19/wiki/Vocabularies-Progress-status):
+We identified relevant clinical entities that will potentially be used in definitions of COVID-19 study-a-thon cohorts and subsequent research. These were prioritized and [processed accordingly](https://github.com/OHDSI/Covid-19/wiki/Vocabularies-Progress-status). For each, we performed the following tasks:
 
-#### 1.1 Existing mappings review/update.
-#### 1.2 De-novo mapping of unmapped concepts (ICD10, ICD10CM, ICD10CN, KCD7, Read, EDI, LOINC).
+### 1.1. Incorporation of novel Concepts
 
-#### 1.3 Domain reassignments, e.g. some tests to Measurement Domain & [suspected diseases](http://athena.ohdsi.org/search-terms/terms/4219847) to Condition Domain. 
+A number of vocabularies issued updated and added concepts around COVID-19. We incorporated them into Standard concepts (SNOMED, LOINC, CPT4, HCPCS) and non-standard Source concepts (ICD10, KCD7, ICD10CN):
 
-<details><summary>Click to expand - Concepts with updated Domain </summary>
-<p>
-
-old_domain_id|new_domain_id|concept_id|concept_name
-|---|---|---|---|
-Observation|Condition|4219847|Disease suspected|SNOMED
-Condition|Measurement|764933|Virus not detected|SNOMED
-Condition|Measurement|4038778|O/E -skin temperature abnormal|SNOMED
-Condition|Measurement|4039791|O/E - rectal temperature|SNOMED
-Condition|Measurement|4039792|O/E - core temperature|SNOMED
-Condition|Measurement|4039794|O/E - temperature normal|SNOMED
-Condition|Measurement|4039795|O/E - temperature elevated|SNOMED
-Condition|Measurement|4039796|O/E - hyperpyrexia - greater than 40.5 degrees Celsius|SNOMED
-Condition|Measurement|4040104|O/E - groin temperature|SNOMED
-Condition|Measurement|4040106|O/E - temperature low|SNOMED
-Condition|Measurement|4040267|O/E - fever - general|SNOMED
-Condition|Measurement|4040474|O/E - method fever registered|SNOMED
-Condition|Measurement|4040476|O/E - axillary temperature|SNOMED
-Condition|Measurement|4061901|O/E - rate of respiration|SNOMED
-Condition|Measurement|4077057|O/E - oral temperature|SNOMED
-Condition|Measurement|4141062|Fever greater than 100.4 Fahrenheit|SNOMED
-Condition|Measurement|4151775|O/E - tympanic temperature|SNOMED
-Condition|Measurement|4164378|O/E - hyperpyrexia|SNOMED
-Condition|Measurement|4231947|Virus present|SNOMED
-Condition|Measurement|4276586|Finding of HIV status|SNOMED
-Condition|Measurement|37310281|2019 novel coronavirus not detected|SNOMED
-Condition|Measurement|46272568|Bacteria present|SNOMED
-</p></details>
- 
-> **Note: All the descendants inherit the parent's Domain.
- 
-***
- 
-### 2. New COVID-19 related concept.
-
-A number of vocabularies updated and added concepts around COVID-19. We incorporated them into Standard concepts (SNOMED, LOINC, CPT4, HCPCS) and non-standard Source concepts (ICD10, KCD7, ICD10CN).
-
-<details><summary>Click to expand - New concepts added</summary>
-<p>
+<details><summary>Click to expand - New concepts</summary><p>
 
 concept_id|concept_name|domain_id|vocabulary_id|concept_code
 |---|---|---|---|---|
@@ -137,13 +95,13 @@ concept_id|concept_name|domain_id|vocabulary_id|concept_code
 37310256|2019 novel coronavirus vaccination|Procedure|SNOMED|1240491000000103
 37311064|Severe acute respiratory syndrome coronavirus 2 vaccination|Procedure|SNOMED|840534001
 
-</p>
-</details>
+</p></details>
 
-There are some duplicates among them, so we made them non-Standard and remapped to unified Standard equivalent.
+### 1.2. De-duplication of Concepts
 
-<details><summary>Click to expand - Remapped duplicates list</summary>
-<p>
+Amongst new and existing Concepts, a few duplicates with identical or near identical semantic content were identified. One of these twins became non-Standard and was remapped to the other Standard equivalent.
+
+<details><summary>Click to expand - Remapped duplicates</summary><p>
 
 concept_id|concept_name|vocabulary_id|relationship_id|target_concept_id|target_concept_name|target_vocabulary_id
 |---|---|---|---|---|---|---|
@@ -156,18 +114,46 @@ concept_id|concept_name|vocabulary_id|relationship_id|target_concept_id|target_c
 37310269|Disease caused by 2019 novel coronavirus|SNOMED|Maps to|37311061|Disease caused by severe acute respiratory syndrome coronavirus 2|SNOMED
 37311060|Suspected disease caused by severe acute respiratory coronavirus 2|SNOMED|Maps to|37311061|Disease caused by severe acute respiratory syndrome coronavirus 2|SNOMED
 
+</p></details>
 
-</p>
-</details>
+### 1.3. Domain reassignment
 
-***
+We also reviewed the concepts for their correct Domain assignment and made necessary fixes. In particular, we moved test results from Condition into Measurement and suspected diseases from Observation into Condition. 
 
-### 3. New OMOP concepts.
+<details><summary>Click to expand - Concepts (and descendents, not shown) with Domain update</summary><p>
+
+old_domain_id|new_domain_id|concept_id|concept_name
+|---|---|---|---|
+Observation|Condition|4219847|Disease suspected|SNOMED
+Condition|Measurement|764933|Virus not detected|SNOMED
+Condition|Measurement|4038778|O/E -skin temperature abnormal|SNOMED
+Condition|Measurement|4039791|O/E - rectal temperature|SNOMED
+Condition|Measurement|4039792|O/E - core temperature|SNOMED
+Condition|Measurement|4039794|O/E - temperature normal|SNOMED
+Condition|Measurement|4039795|O/E - temperature elevated|SNOMED
+Condition|Measurement|4039796|O/E - hyperpyrexia - greater than 40.5 degrees Celsius|SNOMED
+Condition|Measurement|4040104|O/E - groin temperature|SNOMED
+Condition|Measurement|4040106|O/E - temperature low|SNOMED
+Condition|Measurement|4040267|O/E - fever - general|SNOMED
+Condition|Measurement|4040474|O/E - method fever registered|SNOMED
+Condition|Measurement|4040476|O/E - axillary temperature|SNOMED
+Condition|Measurement|4061901|O/E - rate of respiration|SNOMED
+Condition|Measurement|4077057|O/E - oral temperature|SNOMED
+Condition|Measurement|4141062|Fever greater than 100.4 Fahrenheit|SNOMED
+Condition|Measurement|4151775|O/E - tympanic temperature|SNOMED
+Condition|Measurement|4164378|O/E - hyperpyrexia|SNOMED
+Condition|Measurement|4231947|Virus present|SNOMED
+Condition|Measurement|4276586|Finding of HIV status|SNOMED
+Condition|Measurement|37310281|2019 novel coronavirus not detected|SNOMED
+Condition|Measurement|46272568|Bacteria present|SNOMED
+
+</p></details>
+
+### 3. _De novo_ OMOP concepts.
 
 In order to support Standard coding with COVID-19 related concepts, we created 64 new concepts in our ‘OMOP Extension’ vocabulary of different Domains. They were placed into the existing SNOMED and LOINC hierarchy.
 
-<details><summary>Click to expand - New OMOP concepts added</summary>
-<p>
+<details><summary>Click to expand - New OMOP concepts added</summary><p>
 
 concept_id|concept_name|domain_id|vocabulary_id
 |---|---|---|---|
@@ -236,12 +222,15 @@ concept_id|concept_name|domain_id|vocabulary_id
 756064|Suspected exposure (but ruled out after evaluation) to severe acute respiratory syndrome coronavirus 2|Observation|OMOP Extension
 756083|Suspected exposure to severe acute respiratory syndrome coronavirus 2|Observation|OMOP Extension
 
-</p>
-</details>
+</p></details>
 
 > **Note: These are concepts that might be overwritten later by the authoritative vocabularies. But we will deprecate and upgrade them appropriately if and when that happens.
 
 ***
+### 2a. Revised mapping of new and existing concepts.
+
+#### 1.1 Existing mappings review/update.
+#### 1.2 De-novo mapping of unmapped concepts (ICD10, ICD10CM, ICD10CN, KCD7, Read, EDI, LOINC).
 
 ### 4. Instructions for ETL.
 
@@ -257,8 +246,7 @@ To address this issue, we do not change the previously existing mappings for the
 #### 4.2 The COVID-19 diagnosis Standard terminology.
 SNOMED [‘Disease caused by severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311061) is the main representative concept, with a mixed pool (SNOMED, OMOP Extension) of concepts hierarchically under this concept, which should be selected based on source granularity.
 
-<details><summary>Click to expand - COVID-19 diagnosis Standard terminology</summary>
-<p>
+<details><summary>Click to expand - COVID-19 diagnosis Standard terminology</summary><p>
 
 concept_id|concept_name|domain_id|vocabulary_id
 |---|---|---|---|
