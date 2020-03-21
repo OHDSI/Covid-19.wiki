@@ -1,6 +1,6 @@
 This is an ad-hoc release for the purpose of creating harmonized data assets for our COVID-19 Study-a-thon on the 26-Mar-2020. This documentation has two parts: 1. The changes made to the vocabularies and 2. Instructions for folks ETLing data assets into the OMOP CDM. 
 
-**Note: **If you are involved in ETL please make sure to take a look at the instructions below. The reason is that there will be exceptions from the standard mapping rules applied during normal ETL, which are due to the provisional nature of some of the vocabulary artifacts.
+*Note:* If you are involved in ETL please make sure to take a look at the instructions below. The reason is that there will be exceptions from the standard mapping rules applied during normal ETL, which are due to the provisional nature of some of the vocabulary artifacts.
 
 ## 1. Vocabulary changes
 
