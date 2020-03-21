@@ -6,7 +6,7 @@ We identified relevant clinical entities that will potentially be used in defini
 
 ### 1.1. Incorporation of novel Concepts
 
-A number of vocabularies issued updated and added concepts around COVID-19. We incorporated them into Standard concepts (SNOMED, LOINC, CPT4, HCPCS) and non-standard Source concepts (ICD10, KCD7, ICD10CN):
+A number of vocabularies issued updated and newly added concepts around COVID-19. We incorporated them into Standard Сoncepts (SNOMED, LOINC, CPT4, HCPCS) and non-standard Source Сoncepts (ICD10, KCD7, ICD10CN):
 
 <details><summary>Click to expand - New concepts</summary><p>
 
@@ -149,11 +149,11 @@ Condition|Measurement|46272568|Bacteria present|SNOMED
 
 </p></details>
 
-### 3. _De novo_ OMOP concepts.
+### 1.4. Creation of _de novo_ Concepts.
 
-In order to support Standard coding with COVID-19 related concepts, we created 64 new concepts in our ‘OMOP Extension’ vocabulary of different Domains. They were placed into the existing SNOMED and LOINC hierarchy.
+To cover the entire semantic space we looked at various CRFs from prospective Covid-19 studies, we created 64 new concepts of an ‘OMOP Extension’ placeholder vocabulary with various Domain assignments. These concepts were mostly pre-coordinated concepts between Covid-19 and its complications as well as various scenarios of exposure to the disease. All Concepts were placed into existing SNOMED and LOINC hierarchies. We expect some of them to be overwritten by the authoritative vocabularies at a later point in time, and we will deprecate and upgrade them appropriately if and when that happens.
 
-<details><summary>Click to expand - New OMOP concepts added</summary><p>
+<details><summary>Click to expand - Newly created Concepts</summary><p>
 
 concept_id|concept_name|domain_id|vocabulary_id
 |---|---|---|---|
@@ -224,15 +224,11 @@ concept_id|concept_name|domain_id|vocabulary_id
 
 </p></details>
 
-> **Note: These are concepts that might be overwritten later by the authoritative vocabularies. But we will deprecate and upgrade them appropriately if and when that happens.
+### 1.5. Revision of mapping for new and existing Concepts.
 
-***
-### 2a. Revised mapping of new and existing concepts.
+All mappings between Source and Standard Concepts were reviewed, and de-novo mapping of unmapped Concepts (ICD10, ICD10CM, ICD10CN, KCD7, Read, EDI, LOINC) created.
 
-#### 1.1 Existing mappings review/update.
-#### 1.2 De-novo mapping of unmapped concepts (ICD10, ICD10CM, ICD10CN, KCD7, Read, EDI, LOINC).
-
-### 4. Instructions for ETL.
+## 2. Instructions for ETL.
 
 #### 4.1 The usage of previously existing codes for COVID-19 coding in timing context.
 
