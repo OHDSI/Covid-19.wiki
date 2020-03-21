@@ -8,11 +8,11 @@ We identified relevant clinical entities that will potentially be used in defini
 
 ### 1.1. Incorporation of novel Concepts
 
-A number of vocabularies issued updated and newly added concepts around COVID-19. We incorporated them into Standard Сoncepts (SNOMED, LOINC, CPT4, HCPCS) and non-standard Source Сoncepts (ICD10, KCD7, ICD10CN):
+A number of vocabularies issued updated and newly added Concepts around COVID-19. We incorporated them into Standard Сoncepts (SNOMED, LOINC, CPT4, HCPCS) and non-standard Source Сoncepts (ICD10, KCD7, ICD10CN):
 
-<details><summary>Click to expand - New concepts</summary><p>
+<details><summary>Click to expand - New Concepts</summary><p>
 
-concept_id|concept_name|domain_id|vocabulary_id|concept_code
+Concept_id|Concept_name|domain_id|vocabulary_id|Concept_code
 |---|---|---|---|---|
 700360|Infectious agent detection by nucleic acid (DNA or RNA); severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) (Coronavirus disease [COVID-19]), amplified probe technique|Procedure|CPT4|87635
 40218805|Testing for SARS-CoV-2 in CDC laboratory|Observation|HCPCS|U0001
@@ -105,7 +105,7 @@ Amongst new and existing Concepts, a few duplicates with identical or near ident
 
 <details><summary>Click to expand - Remapped duplicates</summary><p>
 
-concept_id|concept_name|vocabulary_id|relationship_id|target_concept_id|target_concept_name|target_vocabulary_id
+Concept_id|Concept_name|vocabulary_id|relationship_id|target_Concept_id|target_Concept_name|target_vocabulary_id
 |---|---|---|---|---|---|---|
 37310256|2019 novel coronavirus vaccination|SNOMED|Maps to|37311064|Severe acute respiratory syndrome coronavirus 2 vaccination|SNOMED
 37310261|Exposure to 2019 novel coronavirus infection|SNOMED|Maps to|37311059|Exposure to severe acute respiratory syndrome coronavirus 2|SNOMED
@@ -120,11 +120,11 @@ concept_id|concept_name|vocabulary_id|relationship_id|target_concept_id|target_c
 
 ### 1.3. Domain reassignment
 
-We also reviewed the concepts for their correct Domain assignment and made necessary fixes. In particular, we moved test results from Condition into Measurement and suspected diseases from Observation into Condition. 
+We also reviewed the Concepts for their correct Domain assignment and made necessary fixes. In particular, we moved test results from Condition into Measurement and suspected diseases from Observation into Condition. 
 
 <details><summary>Click to expand - Concepts (and descendents, not shown) with Domain update</summary><p>
 
-old_domain_id|new_domain_id|concept_id|concept_name
+old_domain_id|new_domain_id|Concept_id|Concept_name
 |---|---|---|---|
 Observation|Condition|4219847|Disease suspected|SNOMED
 Condition|Measurement|764933|Virus not detected|SNOMED
@@ -153,11 +153,11 @@ Condition|Measurement|46272568|Bacteria present|SNOMED
 
 ### 1.4. Creation of _de novo_ Concepts
 
-To cover the entire semantic space we looked at various CRFs from prospective Covid-19 studies, we created 64 new concepts of an ‘OMOP Extension’ placeholder vocabulary with various Domain assignments. These concepts were mostly pre-coordinated concepts between Covid-19 and its complications as well as various scenarios of exposure to the disease. All Concepts were placed into existing SNOMED and LOINC hierarchies. We expect some of them to be overwritten by the authoritative vocabularies at a later point in time, and we will deprecate and upgrade them appropriately if and when that happens.
+To cover the entire semantic space we looked at various CRFs from prospective Covid-19 studies, we created 64 new Concepts of an ‘OMOP Extension’ placeholder vocabulary with various Domain assignments. These Concepts were mostly pre-coordinated Concepts between Covid-19 and its complications as well as various scenarios of exposure to the disease. All Concepts were placed into existing SNOMED and LOINC hierarchies. We expect some of them to be overwritten by the authoritative vocabularies at a later point in time, and we will deprecate and upgrade them appropriately if and when that happens.
 
 <details><summary>Click to expand - Newly created Concepts</summary><p>
 
-concept_id|concept_name|domain_id|vocabulary_id
+Concept_id|Concept_name|domain_id|vocabulary_id
 |---|---|---|---|
 756023|Acute bronchitis caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
 756044|Acute respiratory distress syndrome (ARDS) caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
@@ -240,7 +240,7 @@ However, if these codes are used in predefined code combinations like in the cas
 
 <details><summary>Click to expand - Emergency use codes and mapping</summary><p>
 
-concept_id|concept_name|concept_code|vocabulary_id|relationship_id|target_concept_id|target_concept_name|target_vocabulary_id
+Concept_id|Concept_name|Concept_code|vocabulary_id|relationship_id|target_Concept_id|target_Concept_name|target_vocabulary_id
 |---|---|---|---|---|---|---|---|
 586414|Novel coronavirus infection|U18.1|KCD7|Maps to|37311061|Disease caused by severe acute respiratory syndrome coronavirus 2|SNOMED
 586415|Provisional assignment of new diseases or emergency use|U18|KCD7|Maps to|37311061|Disease caused by severe acute respiratory syndrome coronavirus 2|SNOMED
@@ -261,7 +261,7 @@ For ICD10CM, instead of adding COVID-19 directly, the CDC introduced [coding gui
 
 <details><summary>Click to expand - ICD10CM combination mapping</summary><p>
 
-source_vocabulary_id|source_code combo|target_concept_id|target_concept_name|target_domain_id|target_vocabulary_id
+source_vocabulary_id|source_code combo|target_Concept_id|target_Concept_name|target_domain_id|target_vocabulary_id
 |---|---|---|---|---|---|
 ICD10CM|B97.29+J98.8|756039|Respiratory infection caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
 ICD10CM|B97.29+J22|756081|Infection of lower respiratory tract caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
@@ -283,7 +283,7 @@ The main Concept for the Covid-19 Condition should be SNOMED [‘Disease caused 
 
 <details><summary>Click to expand - Standard Concepts for Covid-19</summary><p>
 
-concept_id|concept_name|domain_id|vocabulary_id
+Concept_id|Concept_name|domain_id|vocabulary_id
 |---|---|---|---|
 756023|Acute bronchitis caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
 756044|Acute respiratory distress syndrome (ARDS) caused by severe acute respiratory syndrome coronavirus 2|Condition|OMOP Extension
@@ -307,7 +307,7 @@ After exposure to SARS-CoV-2, patients are routinely put into isolation or quara
 
 <details><summary>Click to expand - New Visit Concepts</summary><p>
 
-source_vocabulary_id|source_code|target_concept_id|target_concept_name|target_domain_id|target_vocabulary_id
+source_vocabulary_id|source_code|target_Concept_id|target_Concept_name|target_domain_id|target_vocabulary_id
 |---|---|---|---|---|---|
 CDC case definition|Person under investigation|32761|Person Under Investigation (PUI)|Visit|Visit
 |-|-|32759|Home isolation|Visit|Visit
@@ -317,11 +317,11 @@ CDC case definition|Person under investigation|32761|Person Under Investigation 
 
 ### 2.5. Status of COVID-19 diagnoses
 
-Many people are being tested for COVID-19 infection, requiring several days. During this period, if inconclusive test results were obtained, the diagnosis of the patient is preliminary. This fact is not to be part of a pre-coordinated Condition, but should be declared through a record in the condition_status_concept_id field in the CONDITION_OCCURRENCE table. **Note** that these mappings are NOT incorporated into the CONCEPT_RELATIONSHIP table:
+Many people are being tested for COVID-19 infection, requiring several days. During this period, if inconclusive test results were obtained, the diagnosis of the patient is preliminary. This fact is not to be part of a pre-coordinated Condition, but should be declared through a record in the condition_status_Concept_id field in the CONDITION_OCCURRENCE table. **Note** that these mappings are NOT incorporated into the CONCEPT_RELATIONSHIP table:
 
 <details><summary>Click to expand - Condition Status Concepts</summary><p>
 
-source_vocabulary_id|source_code|target_concept_id|target_concept_name|target_domain_id|target_vocabulary_id
+source_vocabulary_id|source_code|target_Concept_id|target_Concept_name|target_domain_id|target_vocabulary_id
 |---|---|---|---|---|---|
 WHO/ECDC case definition|Suspected case|4217851|Suspected|Observation|SNOMED
 ICD10CM|Z20.828|4217851|Suspected|Observation|SNOMED
@@ -339,11 +339,11 @@ Source codes related to oxygen therapy were mapped to RxNorm [Oxygen](http://ath
 
 ### 2.7. Testing laboratory
 
-Covid-19 testing is performed by diferent labs at different levels of quality. In order to represent the laboratory that performed testing, the measurement_type_concept_id field in the table below should be used. **Note ** that these mappings are NOT incorporated to the CONCEPT_RELATIONSHIP table and just demonstrate the example of how the source data should be converted during ETL.
+Covid-19 testing is performed by diferent labs at different levels of quality. In order to represent the laboratory that performed testing, the measurement_type_Concept_id field in the table below should be used. **Note ** that these mappings are NOT incorporated to the CONCEPT_RELATIONSHIP table and just demonstrate the example of how the source data should be converted during ETL.
 
 <details><summary>Click to expand - Testing Lab Measurement Type Concepts</summary><p>
 
-source_vocabulary_id|source_code|target_concept_id|target_concept_name|target_domain_id|target_vocabulary_id
+source_vocabulary_id|source_code|target_Concept_id|target_Concept_name|target_domain_id|target_vocabulary_id
 |---|---|---|---|---|---|
 HCPCS|U0001|32762|Reference Lab result|Type Concept|Meas Type
 HCPCS|U0002|44818702|Lab result|Type Concept|Meas Type
@@ -352,11 +352,11 @@ HCPCS|U0002|44818702|Lab result|Type Concept|Meas Type
 
 ### 2.8. SARS-CoV-2 testing
 
-OMOP Extension [‘Measurement of severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/756055) is the main representative Сщncept, with a mixed pool (SNOMED, OMOP Extension, LOINC, CPT4, HCPCS) of concepts hierarchically under this concept. It is the responsibility of the ETL to find the appropriate mapping, if supported vocabularies are not used. **Note ** that there are two Concepts that comprise the result of the measurement by itself (['2019 novel coronavirus detected'](http://athena.ohdsi.org/search-terms/terms/37310282) and '[2019 novel coronavirus not detected'](http://athena.ohdsi.org/search-terms/terms/37310281)), instead of splitting into Measurement Concept and Value Concept. All other Concepts are designed correctly.
+OMOP Extension [‘Measurement of severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/756055) is the main representative Сщncept, with a mixed pool (SNOMED, OMOP Extension, LOINC, CPT4, HCPCS) of Concepts hierarchically under this Concept. It is the responsibility of the ETL to find the appropriate mapping, if supported vocabularies are not used. **Note ** that there are two Concepts that comprise the result of the measurement by itself (['2019 novel coronavirus detected'](http://athena.ohdsi.org/search-terms/terms/37310282) and '[2019 novel coronavirus not detected'](http://athena.ohdsi.org/search-terms/terms/37310281)), instead of splitting into Measurement Concept and Value Concept. All other Concepts are designed correctly.
 
 <details><summary>Click to expand - SARS-CoV-2 testing Concepts</summary><p>
 
-concept_id|concept_name|domain_id|vocabulary_id
+Concept_id|Concept_name|domain_id|vocabulary_id
 |---|---|---|---|
 700360|Infectious agent detection by nucleic acid (DNA or RNA); severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) (Coronavirus disease [COVID-19]), amplified probe technique|Procedure|CPT4
 40218805|Testing for SARS-CoV-2 in CDC laboratory|Observation|HCPCS
@@ -404,13 +404,13 @@ concept_id|concept_name|domain_id|vocabulary_id
 
 ### 2.9. SARS-CoV-2 exposure/suspected exposure 
 
-SNOMED [‘Exposure to severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311059) is the main representative Concept, with a mixed pool (SNOMED, OMOP Extension) of concepts placed hierarchically under this Concept. It is the responsibility of the ETL to select the right Concept with the appropriate granularity, if supported vocabularies are not used in the source data. This hierarchy includes both confirmed and suspected exposures placed under the OMOP Extension ['Suspected exposure to severe acute respiratory syndrome coronavirus 2'](http://athena.ohdsi.org/search-terms/terms/756083) concept. There is no split like for Conditions between fact and suspicion.
+SNOMED [‘Exposure to severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/37311059) is the main representative Concept, with a mixed pool (SNOMED, OMOP Extension) of Concepts placed hierarchically under this Concept. It is the responsibility of the ETL to select the right Concept with the appropriate granularity, if supported vocabularies are not used in the source data. This hierarchy includes both confirmed and suspected exposures placed under the OMOP Extension ['Suspected exposure to severe acute respiratory syndrome coronavirus 2'](http://athena.ohdsi.org/search-terms/terms/756083) Concept. There is no split like for Conditions between fact and suspicion.
 
-Use these concepts if the date of the exposure is known and can be recorded as the time stamp of the Observation. If not, use the History of exposure (see below).
+Use these Concepts if the date of the exposure is known and can be recorded as the time stamp of the Observation. If not, use the History of exposure (see below).
 
-<details><summary>Click to expand - SARS-CoV-2 Exposure/Suspected exposure Standard terminology</summary><p>
+<details><summary>Click to expand - SARS-CoV-2 exposure Concepts</summary><p>
 
-concept_id|concept_name|domain_id|vocabulary_id
+Concept_id|Concept_name|domain_id|vocabulary_id
 |---|---|---|---|
 756046|Person Employed as a Healthcare Worker|Observation|OMOP Extension
 756051|Person Employed in a Microbiology laboratory|Observation|OMOP Extension
@@ -440,13 +440,13 @@ concept_id|concept_name|domain_id|vocabulary_id
 
 ### 2.10. History of SARS-CoV-2 exposure/suspected exposure 
 
-OMOP Extension [‘History of Exposure to severe acute respiratory syndrome coronavirus 2 in the 14 days prior to illness onset’](http://athena.ohdsi.org/search-terms/terms/756066) is the main representative concept, with a mixed pool (SNOMED, OMOP Extension) of concepts placed hierarchically under this Concept. It is the responsibility of the ETL to select the right Concept with the appropriate granularity, if supported vocabularies are not used in the source data. This hierarchy includes both confirmed and suspected histories of exposures in the OMOP Extension ['History of Suspected exposure to severe acute respiratory syndrome coronavirus 2 in the 14 days prior to illness onset'](http://athena.ohdsi.org/search-terms/terms/756048) concept.
+OMOP Extension [‘History of Exposure to severe acute respiratory syndrome coronavirus 2 in the 14 days prior to illness onset’](http://athena.ohdsi.org/search-terms/terms/756066) is the main representative Concept, with a mixed pool (SNOMED, OMOP Extension) of Concepts placed hierarchically under this Concept. It is the responsibility of the ETL to select the right Concept with the appropriate granularity, if supported vocabularies are not used in the source data. This hierarchy includes both confirmed and suspected histories of exposures in the OMOP Extension ['History of Suspected exposure to severe acute respiratory syndrome coronavirus 2 in the 14 days prior to illness onset'](http://athena.ohdsi.org/search-terms/terms/756048) Concept.
 
-Use these concepts if the date of the actual exposure is unknown. The time stamp of the Observation refers to the date of recording of the fact, not the exposure. If the date is known, use exposure Concepts (see above) 
+Use these Concepts if the date of the actual exposure is unknown. The time stamp of the Observation refers to the date of recording of the fact, not the exposure. If the date is known, use exposure Concepts (see above) 
 
-<details><summary>Click to expand - SARS-CoV-2 History of Exposure/Suspected exposure Concepts</summary><p>
+<details><summary>Click to expand - SARS-CoV-2 History of exposure Concepts</summary><p>
 
-concept_id|concept_name|domain_id|vocabulary_id
+Concept_id|Concept_name|domain_id|vocabulary_id
 |---|---|---|---|
 756060|History of Close contact with patient with confirmed case caused by severe acute respiratory syndrome coronavirus 2 in the 14 days prior to illness onset|Observation|OMOP Extension
 756036|History of Close contact with patient with confirmed or presumptive/probable case caused by severe acute respiratory syndrome coronavirus 2 in the 14 days prior to illness onset|Observation|OMOP Extension
@@ -472,22 +472,13 @@ concept_id|concept_name|domain_id|vocabulary_id
 
 </p></details>
 
+### 2.11. History of travelling
 
-> **Note: These concepts should be used when the actual date of exposure in unknown, but it's known that exposure has happened in the 14 days prior to illness onset. The date of information capturing should be recorded in the observation_date field.
+OMOP Extension [‘Travel in the 14 days prior to illness onset’](http://athena.ohdsi.org/search-terms/terms/756057) is the main representative Concept, with a pool of OMOP Extension Concepts placed hierarchically under this Concept. It is the responsibility of the ETL to select the right Concept with the appropriate granularity, if supported vocabularies are not used in the source data. **Note ** that these Concepts should be recorded with the date of collecting the fact, not the actual travel date.
 
+<details><summary>Click to expand - History of travelling Concepts</summary><p>
 
-
-***
-
-#### 4.11 History of travelling Standard terminology.
-
-OMOP Extension [‘Travel in the 14 days prior to illness onset’](http://athena.ohdsi.org/search-terms/terms/756057) is the main representative concept, with a pool of OMOP Extension concepts hierarchically under this concept, which should be selected based on source granularity.
-
-
-<details><summary>Click to expand - History of travelling Standard terminology</summary>
-<p>
-
-concept_id|concept_name|domain_id|vocabulary_id
+Concept_id|Concept_name|domain_id|vocabulary_id
 |---|---|---|---|
 756043|History of travel to an area with documented cases of infection caused by severe acute respiratory syndrome coronavirus 2 in the 14 days prior to illness onset|Observation|OMOP Extension
 756074|History of travel to China in the 14 days prior to illness onset|Observation|OMOP Extension
@@ -498,37 +489,18 @@ concept_id|concept_name|domain_id|vocabulary_id
 756026|History of travel to Wuhan in the 14 days prior to illness onset|Observation|OMOP Extension
 756057|Travel in the 14 days prior to illness onset|Observation|OMOP Extension
 
+</p></details>
 
-</p>
-</details>
+### 2.12. History of animal exposure
 
+OMOP Extension [‘History of Animal exposure in the 14 days prior to illness onset’](http://athena.ohdsi.org/search-terms/terms/756063) is the main representative Concept, with a pool of OMOP Extension Concepts hierarchically under this Concept. It is the responsibility of the ETL to select the right Concept with the appropriate granularity, if supported vocabularies are not used in the source data. **Note ** that these Concepts should be recorded with the date of collecting the fact, not the actual exposure date.
 
-> **Note: These concepts should be used when it's known that travelling has been continuing in the 14 days prior to illness onset. The date of information capturing should be recorded in the observation_date field.
+<details><summary>Click to expand - History of animal exposure Concepts</summary><p>
 
-
-***
-
-#### 4.12 History of Animal exposure Standard terminology.
-
-OMOP Extension [‘History of Animal exposure in the 14 days prior to illness onset’](http://athena.ohdsi.org/search-terms/terms/756063) is the main representative concept, with a pool of OMOP Extension concepts hierarchically under this concept, which should be selected based on source granularity.
-
-
-<details><summary>Click to expand - History of Animal exposure Standard terminology</summary>
-<p>
-
-concept_id|concept_name|domain_id|vocabulary_id
+Concept_id|Concept_name|domain_id|vocabulary_id
 |---|---|---|---|
 756063|History of Animal exposure in the 14 days prior to illness onset|Observation|OMOP Extension
 756030|History of Contact with live/dead animals, raw meat or insect bites in the 14 days prior to illness onset|Observation|OMOP Extension
 756070|History of Direct contact with animals in countries where COVID-19 is known to be circulating in animal populations or where human infections have occurred as a result of presumed zoonotic transmission in the 14 days prior to illness onset|Observation|OMOP Extension
 
-</p>
-</details>
-
-
-> **Note: These concepts should be used when it's known that exposure has happened in the 14 days prior to illness onset. The date of information capturing should be recorded in the observation_date field.
-
-***
-
-
-"Has associated finding (SNOMED)" ???
+</p></details>
