@@ -339,7 +339,7 @@ Source codes related to oxygen therapy were mapped to RxNorm [Oxygen](http://ath
 
 ### 2.7. Testing laboratory
 
-COVID-19 testing is performed by diferent labs at different levels of quality. In order to represent the laboratory that performed testing, the measurement_type_Concept_id field in the table below should be used. **Note**  that these mappings are NOT incorporated to the CONCEPT_RELATIONSHIP table and just demonstrate the example of how the source data should be converted during ETL.
+COVID-19 testing is performed by different labs at different levels of quality. In order to represent the laboratory that performed testing, the measurement_type_Concept_id field in the table below should be used. **Note**  that these mappings are NOT incorporated to the CONCEPT_RELATIONSHIP table and just demonstrate the example of how the source data should be converted during ETL.
 
 <details><summary>Click to expand - Testing Lab Measurement Type Concepts</summary><p>
 
@@ -352,7 +352,7 @@ HCPCS|U0002|44818702|Lab result|Type Concept|Meas Type
 
 ### 2.8. SARS-CoV-2 testing
 
-OMOP Extension [‘Measurement of severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/756055) is the main representative Сщncept, with a mixed pool (SNOMED, OMOP Extension, LOINC, CPT4, HCPCS) of Concepts hierarchically under this Concept. It is the responsibility of the ETL to find the appropriate mapping, if supported vocabularies are not used. **Note**  that there are two Concepts that comprise the result of the measurement by itself (['2019 novel coronavirus detected'](http://athena.ohdsi.org/search-terms/terms/37310282) and '[2019 novel coronavirus not detected'](http://athena.ohdsi.org/search-terms/terms/37310281)), instead of splitting into Measurement Concept and Value Concept. All other Concepts are designed correctly.
+OMOP Extension [‘Measurement of severe acute respiratory syndrome coronavirus 2’](http://athena.ohdsi.org/search-terms/terms/756055) is the main representative Сoncept, with a mixed pool (SNOMED, OMOP Extension, LOINC, CPT4, HCPCS) of Concepts hierarchically under this Concept. It is the responsibility of the ETL to find the appropriate mapping, if supported vocabularies are not used. **Note**  that there are two Concepts that comprise the result of the measurement by itself (['2019 novel coronavirus detected'](http://athena.ohdsi.org/search-terms/terms/37310282) and '[2019 novel coronavirus not detected'](http://athena.ohdsi.org/search-terms/terms/37310281)), instead of splitting into Measurement Concept and Value Concept. All other Concepts are designed correctly.
 
 <details><summary>Click to expand - SARS-CoV-2 testing Concepts</summary><p>
 
