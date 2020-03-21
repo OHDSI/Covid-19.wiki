@@ -14,6 +14,7 @@ We identified relevant [existing concepts](https://github.com/OHDSI/COVID-19/tre
 
 <details><summary>Click to expand - Concepts with updated Domain </summary>
 <p>
+
 old_domain_id|new_domain_id|concept_id|concept_name
 |---|---|---|---|
 Observation|Condition|4219847|Disease suspected|SNOMED
