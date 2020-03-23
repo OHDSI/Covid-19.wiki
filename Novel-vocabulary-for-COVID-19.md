@@ -17,7 +17,7 @@
 |KCD7|U071|Coronavirus disease 2019[COVID-19]|코로나바이러스질환2019[코로나-19]|2020-02-03|2999-12-31|
 
 ->Currently mapped to [320651](http://athena.ohdsi.org/search-terms/terms/320651), Severe acute respiratory syndrome
--> Will be mapped to [37310269](http://athena.ohdsi.org/search-terms/terms/37310269), Disease caused by 2019 novel coronavirus
+-> Will be mapped to [37311061](http://athena.ohdsi.org/search-terms/terms/37311061), Disease caused by 2019 novel coronavirus
 
 ### Diagnosis of COVID-19: Confirmed negative case by RT-PCR
 
