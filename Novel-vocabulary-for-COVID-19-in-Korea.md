@@ -80,3 +80,42 @@
 |(U07.1) 2019-nCoV 급성 호흡기 질환<br>2019-nCoV acute respiratory disease|(U07.1) 코로나바이러스질환 2019[코로나-19]<br>Coronavirus disease 2019[COVID-19]||
 
 
+EDI codes already mapped in Vocabularies:
+
+### Intubation
+|Domain|Concept_ID|Concept_Name|Vocabulary_ID|Source_vocabulary|Source_code_value
+|---|---|---|---|---|---|
+|Procedure|   |   |   |EDI|M5859;M0859|
+
+
+### Oxygen therapy
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
+|---|---|---|---|---|---|
+|Drug |   |   |   |EDI|M0040|
+
+### ICU care
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
+|---|---|---|---|---|---|
+|Procedure|   |   |   |EDI|AJ100~AJ390|
+
+
+### Ventilator care
+
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
+|---|---|---|---|---|---|
+|Procedure|   |   |   |EDI|M5858|
+
+### Extracorporeal membrane oxygenation (ECMO)
+
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
+|---|---|---|---|---|---|
+|Procedure|NA|   |   |EDI|O1903;O1905;O1890|
+
+### Continuous Renal Replacement therapy
+
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
+|---|---|---|---|---|---|
+|Procedure|NA|   |   |EDI|O7031;O7032|
+|Procedure|NA|   |   |EDI|O7033;O7034|
+|Procedure|NA|   |   |EDI|O7051;O7052|
+|Procedure|NA|   |   |EDI|O7053;O7054|
