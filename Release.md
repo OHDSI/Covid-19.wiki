@@ -303,7 +303,7 @@ Concept_id|Concept_name|domain_id|vocabulary_id
 
 ### 2.4. Patients quarantined or investigated
 
-After exposure to SARS-CoV-2, patients are routinely put into isolation or quarantine. Likewise, explicit investigation are carried out to track the infection chain and localize all other exposed people. For these healthcare  interactiosn specific to COVID-19, new Visit Concepts were added. Note that it is the responsibility of the ETL to identify these situations. **Note** that the CONCEPT_RELATIONSHIP table does not contain these default mappings.
+After exposure to SARS-CoV-2, patients are routinely put into isolation or quarantine. Likewise, explicit investigation are carried out to track the infection chain and localize all other exposed people. For these healthcare  interactions specific to COVID-19, new Visit Concepts were added. Note that it is the responsibility of the ETL to identify these situations. **Note** that the CONCEPT_RELATIONSHIP table does not contain these default mappings.
 
 <details><summary>Click to expand - New Visit Concepts</summary><p>
 
@@ -335,7 +335,7 @@ ICD10CM|B97.29|4194404|Disorder confirmed|Observation|SNOMED
 
 ### 2.6. Oxygen therapy
 
-Source codes related to oxygen therapy were mapped to RxNorm [Oxygen](http://athena.ohdsi.org/search-terms/terms/19025274) ingredient in addition to existing mapping to Procedure Domainю. It is therefore expected that these will create records in both the DRUG_EXPOSURE and PROCEDURE_OCCURRENCE tables.
+Source codes related to oxygen therapy were mapped to RxNorm [Oxygen](http://athena.ohdsi.org/search-terms/terms/19025274) ingredient in addition to existing mapping to Procedure Domain. It is therefore expected that these will create records in both the DRUG_EXPOSURE and PROCEDURE_OCCURRENCE tables.
 
 ### 2.7. Testing laboratory
 
