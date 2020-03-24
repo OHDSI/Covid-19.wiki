@@ -317,7 +317,7 @@ CDC case definition|Person under investigation|32761|Person Under Investigation 
 
 ### 2.5. Status of COVID-19 diagnoses
 
-Many people are being tested for COVID-19 infection, requiring several days. During this period, if inconclusive test results were obtained, the diagnosis of the patient is preliminary. This fact is not to be part of a pre-coordinated Condition, but should be declared through a record in the condition_status_Concept_id field in the CONDITION_OCCURRENCE table. **Note** that these mappings are NOT incorporated into the CONCEPT_RELATIONSHIP table:
+Many people are being tested for COVID-19 infection, requiring several days. During this period, before the reliable test result was obtained, the diagnosis of the patient is preliminary. This fact is not to be part of a pre-coordinated Condition, but should be declared through a record in the condition_status_Concept_id field in the CONDITION_OCCURRENCE table. **Note** that these mappings are NOT incorporated into the CONCEPT_RELATIONSHIP table:
 
 <details><summary>Click to expand - Condition Status Concepts</summary><p>
 
