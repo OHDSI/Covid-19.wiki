@@ -120,3 +120,8 @@
 |Procedure|NA|   |   |EDI|O7033;O7034|
 |Procedure|NA|   |   |EDI|O7051;O7052|
 |Procedure|NA|   |   |EDI|O7053;O7054|
+
+### RT-PCR for SARS-2-Coronavirus -> Target Concept Id : 37310255
+|domain_id|concept_id|concept_name|voc_id|source_voc_id|source_code
+|---|---|---|---|---|---|
+|Measurement|NA|   |   |EDI|D658404|
