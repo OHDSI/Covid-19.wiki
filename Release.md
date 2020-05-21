@@ -10,7 +10,7 @@ To summarize them, with [the recent vocabulary release v20200519](https://github
 
 ### 1. Incorporation of novel Concepts
 
-Most of the vocabularies keep adding Concepts around COVID-19. We incorporated them into non-standard Source Сoncepts (ICD10, ICD10CM, ICD10CN) and Standard Сoncepts (SNOMED, LOINC). Also we added new concepts into 'OMOP Extension' and 'RxNorm Extension' vocabulies with support of existing SNOMED and LOINC hierarchies.
+Most of the vocabularies keep adding Concepts around COVID-19. We incorporated them into non-standard Source Сoncepts (ICD10, ICD10CM, ICD10CN) and Standard Сoncepts (SNOMED, LOINC). Also we added new concepts into 'OMOP Extension' and 'RxNorm Extension' vocabularies with support of existing SNOMED and LOINC hierarchies.
 
 <details><summary>Click to expand - New Concepts</summary><p>
 
@@ -197,7 +197,7 @@ Concept_id|Concept_name|domain_id|vocabulary_id|Concept_code
  
  ### 2. Domain reassignment
 
-Additional changes were done to provide correct Domain assignment. In particular, 'Suspected diseases' hierarchy transition from Observation into Condition were rolled back. **Note** that the changes mentioned below affect the entire concept and their descendants. 
+Additional changes were done to provide the correct Domain assignment. In particular, 'Suspected diseases' hierarchy transition from Observation into Condition were rolled back. **Note** that the changes mentioned below affect the entire concept and their descendants. 
 
 <details><summary>Click to expand - Concepts (and descendents, not shown) with Domain update</summary><p>
 
@@ -219,7 +219,7 @@ Observation|Visit|703425|Household quarantine to prevent exposure of community t
  
  ### 3. Status (probability) of COVID-19 diagnoses
 
-**By the definition, any record in the CONDITION_OCCURRENCE table implies the positive fact. Due to this reason, Condition_status_Concept_id field in the CONDITION_OCCURRENCE table is NOT longer supported and should NOT be used fot this purpose.**
+**By the definition, any record in the CONDITION_OCCURRENCE table implies the positive fact. Due to this reason, Condition_status_Concept_id field in the CONDITION_OCCURRENCE table is NOT longer supported and should NOT be used for this purpose.**
  
 Instead, we moved back to Observation Domain a [4219847 'Disease suspected'](https://athena.ohdsi.org/search-terms/terms/4219847) hierarchy and turned back to Standard [37311060 'Suspected disease caused by severe acute respiratory coronavirus 2'](https://athena.ohdsi.org/search-terms/terms/37311060) concept. This concept should be used for mapping of non-confirmed (suspected, probable) COVID-19 cases.
 
@@ -244,7 +244,7 @@ Concept_id|Concept_name|domain_id|vocabulary_id|Concept_code
  
 ### 4. ICD10-like vocabularies Emergency Use Codes
 
-ICD10 and ICD10CM introduced new and precised the meaning of the recently added COVID-19 concepts.
+ICD10 and ICD10CM introduced new and clarified the meaning of the recently added COVID-19 concepts.
 We pushed the actual mappings to the CONCEPT_RELATIONSHIP table based on the current coding guidelines of [ICD10](https://www.who.int/classifications/icd/COVID-19-coding-icd10.pdf) and [ICD10CM](https://www.cdc.gov/nchs/data/icd/COVID-19-guidelines-final.pdf).
 
 **But this is still a responsibility of ETL to address the following issues:**
@@ -253,7 +253,7 @@ We pushed the actual mappings to the CONCEPT_RELATIONSHIP table based on the cur
 
 - predefined code combinations like in the case of ICD10CM ([see 2.2 below](https://github.com/OHDSI/Covid-19/wiki/Release#22-icd10cm-codes)). Combinations are currently used in both ICD10 and ICD10CM (see above-mentioned coding guidelines).
 
-- timing context of [ICD10 _U07.1_ code](https://icd.who.int/browse10/2019/en#/U07.1). The meaning of this code was changed during the time. It was introduced on 31 Jan, 2020 with the description of '2019-nCoV acute respiratory disease' (COVID-19) and replaced on 25 Mar, 2020 to 'COVID-19, **virus identified**' (lab-confirmed COVID-19) when the additional _U07.2_ code 'COVID-19, **virus not identified**' (Probable or Suspected COVID-19) was added. It means that current mapping from the CONCEPT_RELATIONSHIP table might be applied only for data collected in accordance with [ICD10 coding guidelines published on 25 Mar, 2020](https://www.who.int/classifications/icd/COVID-19-coding-icd10.pdf). For the data collected before, depending on the local practices, ICD10 _U07.1_ should be mapped to [37311060 'Suspected disease caused by severe acute respiratory coronavirus 2'](https://athena.ohdsi.org/search-terms/terms/37311060) OR to [37311061 'Disease caused by severe acute respiratory syndrome coronavirus 2'](https://athena.ohdsi.org/search-terms/terms/37311061) with or without additional mapping to one of the descendants of [704994 'Diagnostic criteria for Disease caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)'](https://athena.ohdsi.org/search-terms/terms/704994) concept ([see 3 above](https://github.com/OHDSI/Covid-19/wiki/Release#3-status-probability-of-covid-19-diagnoses)).
+- timing context of [ICD10 _U07.1_ code](https://icd.who.int/browse10/2019/en#/U07.1). The meaning of this code was changed during the time. It was introduced on 31 Jan 2020 with the description of '2019-nCoV acute respiratory disease' (COVID-19) and replaced on 25 Mar 2020 to 'COVID-19, **virus identified**' (lab-confirmed COVID-19) when the additional _U07.2_ code 'COVID-19, **virus not identified**' (Probable or Suspected COVID-19) was added. It means that current mapping from the CONCEPT_RELATIONSHIP table might be applied only for data collected in accordance with [ICD10 coding guidelines published on 25 Mar 2020](https://www.who.int/classifications/icd/COVID-19-coding-icd10.pdf). For the data collected before, depending on the local practices, ICD10 _U07.1_ should be mapped to [37311060 'Suspected disease caused by severe acute respiratory coronavirus 2'](https://athena.ohdsi.org/search-terms/terms/37311060) OR to [37311061 'Disease caused by severe acute respiratory syndrome coronavirus 2'](https://athena.ohdsi.org/search-terms/terms/37311061) with or without additional mapping to one of the descendants of [704994 'Diagnostic criteria for Disease caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)'](https://athena.ohdsi.org/search-terms/terms/704994) concept ([see 3 above](https://github.com/OHDSI/Covid-19/wiki/Release#3-status-probability-of-covid-19-diagnoses)).
 
 ### 5. Additional minor points
  
@@ -263,7 +263,7 @@ We pushed the actual mappings to the CONCEPT_RELATIONSHIP table based on the cur
 
 - Two detailed pre-coordinated SNOMED Condition Concepts that comprise both COVID-19 diagnosis and its confirmation criteria ([703441 'COVID-19 confirmed by laboratory test'](https://athena.ohdsi.org/search-terms/terms/703441) and [703440 'Probable COVID-19 confirmed using clinical diagnostic criteria'](https://athena.ohdsi.org/search-terms/terms/703440)) were de-Standardized and mapped to COVID-19 Condition Concept as well as to Diagnostic criteria OMOP Extension Observation Concepts.
 
-- [SARS-CoV-2 Measurement](https://athena.ohdsi.org/search-terms/terms/756055) hierarchy was review and improved by introduction of 'OMOP Extension' additional concepts.
+- [SARS-CoV-2 Measurement](https://athena.ohdsi.org/search-terms/terms/756055) hierarchy was review and improved by the introduction of 'OMOP Extension' additional concepts.
 
 - OMOP Extension naming convention was reviewed and standardized among different concepts.
 
