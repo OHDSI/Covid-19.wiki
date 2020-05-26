@@ -1,16 +1,14 @@
-# Under construction. Will be released soon.
-
-## COVID-19 v2.0 Vocabulary Release (19 May, 2020)
+## COVID-19 v2.0 Vocabulary Release (19-25 May, 2020)
 
 Following the [initial v1.0 vocabulary release](https://github.com/OHDSI/Covid-19/wiki/Release#covid-19-v10-vocabulary-release-19-21-march-2020) to support COVID-19 studies on 19-21 March 2020, a number of changes were implemented in subsequent releases.
-To summarize them, with [the recent vocabulary release v20200519](https://github.com/OHDSI/Vocabulary-v5.0/releases/tag/v20200519_1589892092) we announce v.2.0 COVID-19 vocabulary and describe here what has been changed.
+To summarize them, with the recent vocabulary releases [v20200519](https://github.com/OHDSI/Vocabulary-v5.0/releases/tag/v20200519_1589892092) and [v20200525](https://github.com/OHDSI/Vocabulary-v5.0/releases/tag/v20200525_1590407846), we announce v.2.0 COVID-19 vocabulary and describe here what has been changed.
 
 **Note:** If you are involved in ETL please make sure to take a look at the changes below. The reason is that there will be exceptions from the standard mapping rules applied during normal ETL, which are due to the provisional nature of some of the vocabulary artifacts. Also, after the first version of this instruction we updated some rules.
 **It's highly recommended to re-run ETL with the recent version since the interim vocabulary versions are not supported by current or initial instructions.**
 
 ### 1. Incorporation of novel Concepts
 
-Most of the vocabularies keep adding Concepts around COVID-19. We incorporated them into non-standard Source Сoncepts (ICD10, ICD10CM, ICD10CN) and Standard Сoncepts (SNOMED, LOINC). Also we added new concepts into 'OMOP Extension' and 'RxNorm Extension' vocabularies with support of existing SNOMED and LOINC hierarchies.
+Most of the vocabularies keep adding Concepts around COVID-19. We incorporated them into non-standard Source Сoncepts (ICD10, ICD10CM, ICD10CN) and Standard Сoncepts (SNOMED, LOINC, RxNorm). Also we added new concepts into 'OMOP Extension' and 'RxNorm Extension' vocabularies with support of existing SNOMED and LOINC hierarchies.
 
 <details><summary>Click to expand - New Concepts</summary><p>
 
@@ -80,85 +78,25 @@ Concept_id|Concept_name|domain_id|vocabulary_id|Concept_code
 715262|SARS coronavirus 2 RNA [Log #/volume] (viral load) in Unspecified specimen by NAA with probe detection|Measurement|LOINC|94819-0
 715261|SARS coronavirus 2 RNA [Presence] in Saliva (oral fluid) by Sequencing|Measurement|LOINC|94822-4
 715260|SARS coronavirus 2 RNA [Presence] in Saliva (oral fluid) by NAA with probe detection|Measurement|LOINC|94845-5
-756023|Acute bronchitis caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Condition|OMOP Extension|OMOP4873906
-756039|Respiratory infection caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Condition|OMOP Extension|OMOP4873907
-756081|Infection of lower respiratory tract caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Condition|OMOP Extension|OMOP4873908
-756031|Bronchitis caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Condition|OMOP Extension|OMOP4873909
-756061|Asymptomatic infection caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Condition|OMOP Extension|OMOP4873910
-756044|Acute respiratory distress syndrome (ARDS) caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Condition|OMOP Extension|OMOP4873911
-756071|History of Presence in a healthcare facility where Disease caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) has been managed in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873912
-756078|History of Close contact with patient with presumptive/probable case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873913
-756066|History of Exposure to Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873914
-756033|History of Healthcare contact of Visitor with patient with confirmed case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873915
-756057|Travel in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873916
-756059|History of travel to Iran in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873917
-756070|History of Direct contact with animals in countries where COVID-19 is known to be circulating in animal populations or where human infections have occurred as a result of presumed zoonotic transmission in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873918
-756032|History of travel to Hubei in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873919
-756052|History of Exposure to patient with confirmed case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873920
-756053|History of travel to Italy in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873921
-756034|History of Exposure to patient with Acute respiratory distress syndrome (ARDS) of unknown etiology in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873922
-756048|History of Suspected exposure to Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873923
-756051|Person Employed in a Microbiology laboratory|Observation|OMOP Extension|OMOP4873924
-756049|History of Suspected exposure (but ruled out after evaluation) to Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873925
-756058|History of Healthcare contact of Patient with another patient with confirmed case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873926
-756074|History of travel to China in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873927
-756056|History of travel to South Korea in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873928
-756080|History of Household contact with patient with confirmed case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873929
-756026|History of travel to Wuhan in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873930
-756024|History of Close contact with patient with presumptive/probable (then not confirmed) case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873931
-756028|History of Close contact with symptomatic patient with confirmed or presumptive/probable case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873932
-756073|History of Healthcare contact of Healthcare worker with patient with confirmed case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873933
-756042|History of Community contact with patient with confirmed case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873934
-756030|History of Contact with live/dead animals, raw meat or insect bites in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873935
-756043|History of travel to an area with documented cases of infection caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873936
-756025|History of Exposure to patient with presumptive/probable (then not confirmed) case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873937
-756054|History of Presence in a laboratory handling suspected or confirmed cases samples of Disease caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873938
-756063|History of Animal exposure in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873939
-756036|History of Close contact with patient with confirmed or presumptive/probable case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873940
-756067|History of Healthcare contact with patient with confirmed case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873941
-756060|History of Close contact with patient with confirmed case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873942
-756040|History of Close exposure to Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873943
-756046|Person Employed as a Healthcare Worker|Observation|OMOP Extension|OMOP4873944
-756038|History of Exposure to patient with presumptive/probable case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in the 14 days prior to illness onset|Observation|OMOP Extension|OMOP4873945
-756064|Suspected exposure (but ruled out after evaluation) to Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4873946
-756050|Exposure to patient with Acute respiratory distress syndrome (ARDS) of unknown etiology|Observation|OMOP Extension|OMOP4873947
-756022|Exposure to patient with confirmed case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4873948
-756035|Healthcare contact of Patient with another patient with confirmed case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4873949
-756068|Close contact with patient with presumptive/probable (then not confirmed) case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4873950
-756062|Community contact with patient with confirmed case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4873951
-756075|Exposure to patient with presumptive/probable case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4873952
-756037|Presence in a laboratory handling suspected or confirmed cases samples of Disease caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4873953
-756045|Household contact with patient with confirmed case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4873954
-756079|Healthcare contact of Visitor with patient with confirmed case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4873955
-756072|Presence in a healthcare facility where Disease caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) has been managed|Observation|OMOP Extension|OMOP4873956
-756041|Close contact with symptomatic patient with confirmed or presumptive/probable case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4873957
-756047|Healthcare contact of Healthcare worker with patient with confirmed case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4873958
-756069|Close contact with patient with confirmed or presumptive/probable case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4873959
-756077|Close contact with patient with confirmed case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4873960
-756076|Close contact with patient with presumptive/probable case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4873961
-756083|Suspected exposure to Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4873962
-756082|Exposure to patient with presumptive/probable (then not confirmed) case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4873963
-756027|Healthcare contact with patient with confirmed case caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4873964
-756085|Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) using Nucleic acid amplification technique in Respiratory specimen|Measurement|OMOP Extension|OMOP4873965
-756065|Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in Unspecified specimen|Measurement|OMOP Extension|OMOP4873966
-756029|Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in Respiratory specimen|Measurement|OMOP Extension|OMOP4873967
-756084|Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) using Nucleic acid amplification technique in Unspecified specimen|Measurement|OMOP Extension|OMOP4873968
-756055|Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Measurement|OMOP Extension|OMOP4873969
 704991|Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in Blood|Measurement|OMOP Extension|OMOP4912972
 705000|Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) using Nucleic acid amplification technique in Blood|Measurement|OMOP Extension|OMOP4912973
 704992|Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) using Culture method|Measurement|OMOP Extension|OMOP4912974
 704993|Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) using Sequencing|Measurement|OMOP Extension|OMOP4912975
-704994|Diagnostic criteria for Disease caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4912976
-704995|Patient meets clinical diagnostic criteria for Disease caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4912977
-704996|Patient meets laboratory diagnostic criteria for Disease caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4912978
-704997|Patient meets epidemiological diagnostic criteria for Disease caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4912979
-704998|Patient meets clinical and epidemiological diagnostic criteria for Disease caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4912980
-704999|Patient meets clinical or epidemiological diagnostic criteria for Disease caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4912981
+704994|COVID-19 Diagnostic criteria|Observation|OMOP Extension|OMOP4912976
+704995|Patient meets COVID-19 Clinical diagnostic criteria|Observation|OMOP Extension|OMOP4912977
+704996|Patient meets COVID-19 Laboratory diagnostic criteria|Observation|OMOP Extension|OMOP4912978
+704997|Patient meets COVID-19 Epidemiological diagnostic criteria|Observation|OMOP Extension|OMOP4912979
+704998|Patient meets COVID-19 Clinical and/or Epidemiological diagnostic criteria|Observation|OMOP Extension|OMOP4912980
+704999|Patient meets COVID-19 Clinical or Epidemiological diagnostic criteria|Observation|OMOP Extension|OMOP4912981
 705001|Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) using Nucleic acid amplification technique|Measurement|OMOP Extension|OMOP4912982
 586308|Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) using Nucleic acid amplification technique in Saliva|Measurement|OMOP Extension|OMOP4912983
 586307|Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in Saliva|Measurement|OMOP Extension|OMOP4912984
 586310|Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) Genetic material using Molecular method|Measurement|OMOP Extension|OMOP4912985
 586309|Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in Specified specimen|Measurement|OMOP Extension|OMOP4912986
+700296|Patient meets COVID-19 Presumptive laboratory evidence criteria (Detection of specific antigen in a clinical specimen, OR detection of specific antibody in serum, plasma, or whole blood indicative of a new or recent infection)|Observation|OMOP Extension|OMOP4912987
+700297|Patient meets COVID-19 Laboratory confirmation criteria (Detection of specific RNA in a clinical specimen using a molecular amplification detection test)|Observation|OMOP Extension|OMOP4912988
+700298|Patient meets COVID-19 Vital records criteria|Observation|OMOP Extension|OMOP4912989
+37499271|remdesivir|Drug|RxNorm|2284718
 32763|Remdesivir|Drug|RxNorm Extension|OMOP4873974
 32764|Umifenovir|Drug|RxNorm Extension|OMOP4873975
 32765|Favipiravir|Drug|RxNorm Extension|OMOP4873976
@@ -197,7 +135,7 @@ Concept_id|Concept_name|domain_id|vocabulary_id|Concept_code
  
  ### 2. Domain reassignment
 
-Additional changes were done to provide the correct Domain assignment. In particular, 'Suspected diseases' hierarchy transition from Observation into Condition were rolled back. **Note** that the changes mentioned below affect the entire concept and their descendants. 
+Additional changes were done to provide the correct Domain assignment. In particular, 'Suspected diseases' hierarchy transition from Observation into Condition were rolled back. **Note** that the changes mentioned below affect the entire concept, their descendants and the Source concepts mapped.
 
 <details><summary>Click to expand - Concepts (and descendents, not shown) with Domain update</summary><p>
 
@@ -232,13 +170,15 @@ To support the coding of way/criteria the COVID-19 was confirmed, we introduced 
 
 Concept_id|Concept_name|domain_id|vocabulary_id|Concept_code
 |---|---|---|---|---|
-704994|Diagnostic criteria for Disease caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4912976
-704995|Patient meets clinical diagnostic criteria for Disease caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4912977
-704996|Patient meets laboratory diagnostic criteria for Disease caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4912978
-704997|Patient meets epidemiological diagnostic criteria for Disease caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4912979
-704998|Patient meets clinical and epidemiological diagnostic criteria for Disease caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4912980
-704999|Patient meets clinical or epidemiological diagnostic criteria for Disease caused by Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)|Observation|OMOP Extension|OMOP4912981
-
+704994|COVID-19 Diagnostic criteria|Observation|OMOP Extension|OMOP4912976
+704995|Patient meets COVID-19 Clinical diagnostic criteria|Observation|OMOP Extension|OMOP4912977
+704996|Patient meets COVID-19 Laboratory diagnostic criteria|Observation|OMOP Extension|OMOP4912978
+704997|Patient meets COVID-19 Epidemiological diagnostic criteria|Observation|OMOP Extension|OMOP4912979
+704998|Patient meets COVID-19 Clinical and/or Epidemiological diagnostic criteria|Observation|OMOP Extension|OMOP4912980
+704999|Patient meets COVID-19 Clinical or Epidemiological diagnostic criteria|Observation|OMOP Extension|OMOP4912981
+700296|Patient meets COVID-19 Presumptive laboratory evidence criteria (Detection of specific antigen in a clinical specimen, OR detection of specific antibody in serum, plasma, or whole blood indicative of a new or recent infection)|Observation|OMOP Extension|OMOP4912987
+700297|Patient meets COVID-19 Laboratory confirmation criteria (Detection of specific RNA in a clinical specimen using a molecular amplification detection test)|Observation|OMOP Extension|OMOP4912988
+700298|Patient meets COVID-19 Vital records criteria|Observation|OMOP Extension|OMOP4912989
 </p></details>
  
  
@@ -265,7 +205,9 @@ We pushed the actual mappings to the CONCEPT_RELATIONSHIP table based on the cur
 
 - [SARS-CoV-2 Measurement](https://athena.ohdsi.org/search-terms/terms/756055) hierarchy was review and improved by the introduction of 'OMOP Extension' additional concepts.
 
-- OMOP Extension naming convention was reviewed and standardized among different concepts.
+- OMOP Extension naming convention was reviewed, standardized among different concepts and aligned with SNOMED preferred terms.
+
+- RxNorm Extension [32763 'Remdesivir'](https://athena.ohdsi.org/search-terms/terms/32763) concept was Upgraded and remapped to RxNorm [37499271 'remdesivir'](https://athena.ohdsi.org/search-terms/terms/37499271) concept. 
 
 ***
 
