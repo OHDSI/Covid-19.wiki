@@ -205,7 +205,7 @@ We pushed the actual mappings to the CONCEPT_RELATIONSHIP table based on the cur
 
 - [SARS-CoV-2 Measurement](https://athena.ohdsi.org/search-terms/terms/756055) hierarchy was review and improved by the introduction of 'OMOP Extension' additional concepts.
 
-- OMOP Extension naming convention was reviewed, standardized among different concepts and aligned with SNOMED preferred terms.
+- OMOP Extension naming convention was updated. Concept names were standardized among different concepts and aligned to SNOMED preferred terms.
 
 - RxNorm Extension [32763 'Remdesivir'](https://athena.ohdsi.org/search-terms/terms/32763) concept was Upgraded and remapped to RxNorm [37499271 'remdesivir'](https://athena.ohdsi.org/search-terms/terms/37499271) concept. 
 
