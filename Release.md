@@ -203,7 +203,7 @@ We pushed the actual mappings to the CONCEPT_RELATIONSHIP table based on the cur
 
 - Two detailed pre-coordinated SNOMED Condition Concepts that comprise both COVID-19 diagnosis and its confirmation criteria ([703441 'COVID-19 confirmed by laboratory test'](https://athena.ohdsi.org/search-terms/terms/703441) and [703440 'Probable COVID-19 confirmed using clinical diagnostic criteria'](https://athena.ohdsi.org/search-terms/terms/703440)) were de-Standardized and mapped to COVID-19 Condition Concept as well as to Diagnostic criteria OMOP Extension Observation Concepts.
 
-- [SARS-CoV-2 Measurement](https://athena.ohdsi.org/search-terms/terms/756055) hierarchy was review and improved by the introduction of 'OMOP Extension' additional concepts.
+- [SARS-CoV-2 Measurement](https://athena.ohdsi.org/search-terms/terms/756055) hierarchy was reviewed and improved by the introduction of 'OMOP Extension' additional concepts.
 
 - OMOP Extension naming convention was updated. Concept names were standardized among different concepts and aligned to SNOMED preferred terms.
 
