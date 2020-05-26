@@ -3,7 +3,7 @@
 Following the [initial v1.0 vocabulary release](https://github.com/OHDSI/Covid-19/wiki/Release#covid-19-v10-vocabulary-release-19-21-march-2020) to support COVID-19 studies on 19-21 March 2020, several changes were implemented in subsequent releases.
 To summarize them, with the recent vocabulary releases [v20200519](https://github.com/OHDSI/Vocabulary-v5.0/releases/tag/v20200519_1589892092) and [v20200525](https://github.com/OHDSI/Vocabulary-v5.0/releases/tag/v20200525_1590407846), we announce v.2.0 COVID-19 vocabulary and describe here what has been changed.
 
-**Note:** If you are involved in ETL please make sure to take a look at the changes below. The reason is that there will be exceptions from the standard mapping rules applied during normal ETL, which are due to the provisional nature of some of the vocabulary artifacts. Also, after the first version of this instruction we updated some rules.
+**Note:** If you are involved in ETL or data analysis, please make sure to take a look at the changes below. The reason is that there will be exceptions from the standard mapping rules applied during normal ETL, which are due to the provisional nature of some of the vocabulary artifacts. Also, after the first version of this instruction we updated some rules.
 **It's highly recommended to re-run ETL with the recent version since the interim vocabulary versions are not supported by current or initial instructions.**
 
 ### 1. Incorporation of novel Concepts
