@@ -163,7 +163,7 @@ Instead, we moved back to Observation Domain a [4219847 'Disease suspected'](htt
 
 In the same way, [703431 'COVID-19 excluded' concept](https://athena.ohdsi.org/search-terms/terms/703431), placed into the Observation Domain, or any of its descendants might be used to capture negative COVID-19 information.
 
-To support the coding of way/criteria the COVID-19 was confirmed, we introduced the following OMOP Extension concepts in Observation Domain that might be used in combination with COVID-19 Condition concepts. 
+#### To support the coding of way/criteria the COVID-19 was confirmed, we introduced the following OMOP Extension concepts in Observation Domain that might be used in combination with COVID-19 Condition concepts. 
  
  
  <details><summary>Click to expand - COVID Diagnostic criteria Concepts </summary><p>
