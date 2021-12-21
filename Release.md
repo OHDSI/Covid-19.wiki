@@ -35,7 +35,13 @@ In the [recent vocabulary release](https://github.com/OHDSI/Vocabulary-v5.0/rele
 
 This is a subtype of [outpatient Visit](https://athena.ohdsi.org/search-terms/terms/9202) that is defined as follows: "confirmed presence of a clinical encounter that is specific to specialty care for those who are suspected to have long COVID. It, in itself, may have clinical noise in that there are different protocols for how people show in long COVID clinics depending on the clinical practice patterns of that specific medical center".
 
+### 3. Alternate care site (ACS) Visit.
 
+Alternate care sites are non-traditional environments (mobile field medical units, converted hotels, schools, stadiums) that may be established due to local surge in the need for medical care (e.g. disaster or public health emergency). ACSs provide medical care for injured or sick patients as well as continuing care for chronic conditions.
+
+Because ACS can provide care of different levels (non-acute, hospital and acute care) an OMOP Extension "[Alternate care site (ACS)](https://athena.ohdsi.org/search-terms/terms/33007)" Visit concept is not rolled up to any of Visit concepts (inpatient, outpatient or emergency).
+
+Even though patients with COVID-19 can remain in ACS and receive medical care for the duration of their isolation period, consider using respective [quarantine/isolation Visit concepts](https://github.com/OHDSI/Covid-19/wiki/Release#24-patients-quarantined-or-investigated) properly.
 
 
 ## COVID-19 v2.0 Vocabulary Release (19-25 May, 2020)
