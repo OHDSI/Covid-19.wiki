@@ -1,3 +1,43 @@
+## Additions to COVID-19 v2.0 Vocabulary Release (16 Dec, 2021)
+
+
+### 1. COVID sequelae and related conditions.
+
+In the [recent vocabulary release](https://github.com/OHDSI/Vocabulary-v5.0/releases/tag/v20211216_1639648667) we introduced a temporary [new OMOP Extension concept](https://athena.ohdsi.org/search-terms/terms/705076) in order to support the coding of the following clinical situations:
+* Sequelae of COVID-19.
+* Sequelae of COVID-19 treatment.
+* Chronic conditions that develops during or after acute COVID-19 (with or w/o ongoing persistence of virus).
+* Other conditions that develop during or after acute COVID-19 but where we don’t know the connection to the COVID-19.
+
+Although the concept is named "Post-acute COVID-19", it's supposed to be an overarching one catch all bucket concept rather than a concept reflecting any of existing definitions. Therefore the synonyms of the concepts are:
+* Sequela of COVID-19
+* Chronic COVID-19
+* Long COVID
+* Ongoing symptomatic COVID-19
+* Post COVID-19
+* Post COVID-19 intensive care unit syndrome
+* Persistent COVID-19 symptoms
+* Long-term COVID-19 effects
+* Ongoing COVID-19
+* Post-acute sequelae of SARS CoV-2 infection (PASC)
+
+This issue was discussed on the [forums](https://forums.ohdsi.org/t/require-standard-concept-more-specific-mapping-for-icd-10-cm-u09-9-post-covid-condition/15296) and the decision was done by the following inspirations:
+* There's a plenty of conflicting to each other and evolving definitions.
+* It's not yet investigated enough and not properly defined.
+* It's supposed to be not an input, but an output of the research, including the research in the OHDSI network.
+
+Unless we have a better understanding of the issue, this temporary new concept will be used as the Standard target for the respective source codes. As well as emerging Standard SNOMED terms will be deStandardized and mapped over to it.
+
+
+### 2. Long COVID clinic Visit.
+
+In the [recent vocabulary release](https://github.com/OHDSI/Vocabulary-v5.0/releases/tag/v20211216_1639648667) we introduced a new "[Ambulatory long COVID clinic](https://athena.ohdsi.org/search-terms/terms/705159)" concept in the Visit Domain.
+
+This is a subtype of [outpatient Visit](https://athena.ohdsi.org/search-terms/terms/9202) that is defined as follows: "confirmed presence of a clinical encounter that is specific to specialty care for those who are suspected to have long COVID. It, in itself, may have clinical noise in that there are different protocols for how people show in long COVID clinics depending on the clinical practice patterns of that specific medical center".
+
+
+
+
 ## COVID-19 v2.0 Vocabulary Release (19-25 May, 2020)
 
 Following the [initial v1.0 vocabulary release](https://github.com/OHDSI/Covid-19/wiki/Release#covid-19-v10-vocabulary-release-19-21-march-2020) to support COVID-19 studies on 19-21 March 2020, several changes were implemented in subsequent releases.
