@@ -3,7 +3,7 @@
 
 ### 1. COVID sequelae and related conditions.
 
-In the [recent vocabulary release](https://github.com/OHDSI/Vocabulary-v5.0/releases/tag/v20211216_1639648667) we introduced a temporary [new OMOP Extension concept](https://athena.ohdsi.org/search-terms/terms/705076) in order to support the coding of the following clinical situations:
+In the [recent vocabulary release](https://github.com/OHDSI/Vocabulary-v5.0/releases/tag/v20211216_1639648667) we introduced a [new temporary OMOP Extension concept](https://athena.ohdsi.org/search-terms/terms/705076) in order to support the coding of the following clinical situations:
 * Sequelae of COVID-19.
 * Sequelae of COVID-19 treatment.
 * Chronic conditions that develops during or after acute COVID-19 (with or w/o ongoing persistence of virus).
@@ -26,7 +26,7 @@ This issue was discussed on the [forums](https://forums.ohdsi.org/t/require-stan
 * It's not yet investigated enough and not properly defined.
 * It's supposed to be not an input, but an output of the research, including the research in the OHDSI network.
 
-Unless we have a better understanding of the issue, this temporary new concept will be used as the Standard target for the respective source codes. As well as emerging Standard SNOMED terms will be deStandardized and mapped over to it.
+Unless we have a better understanding of the issue, this new temporary concept will be used as the Standard target for the respective source codes. As well as emerging Standard SNOMED terms will be deStandardized and mapped over to it.
 
 
 ### 2. Long COVID clinic Visit.
