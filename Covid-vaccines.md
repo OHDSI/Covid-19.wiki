@@ -1,0 +1,4 @@
+Currently, CVX remains the basic vocabulary for the initial coding of all SARS-CoV-2 vaccines being created worldwide. If appropriate SARS-CoV-2 vaccine codes appear in the RxNorm/RxNorm Extension vocabularies, manual mapping to a clinical form/brand form with de-standardization of the appropriate CVX codes is subsequently performed.
+Current version of CVX contains 40 SARS-CoV-2 vaccine concepts:
+25 standard and valid SARS-CoV-2 vaccine concepts without maps to relationships (most of them - non-US SARS-CoV-2 vaccines)
+15 non-standard with mapping to RxNorm vocabulary and sometimes additional mapping to SNOMED code 4230536 Booster vaccination.
